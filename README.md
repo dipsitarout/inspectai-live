@@ -9,7 +9,6 @@
 ![Python](https://img.shields.io/badge/python-3.11-14273e)
 ![OpenCV](https://img.shields.io/badge/OpenCV-classical%20CV-14273e)
 ![Streamlit](https://img.shields.io/badge/dashboard-Streamlit-14273e)
-![Tests](https://img.shields.io/badge/tests-130%20passed%20%C2%B7%202%20failing%20on%20purpose-b26a00)
 
 </div>
 
