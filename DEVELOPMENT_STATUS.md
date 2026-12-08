@@ -70,6 +70,7 @@ These groups are not comparable with the previous `held_out_*` groups: synthetic
   - Locally with `run.bat site` at http://localhost:8600; this uses Python's built-in HTTP server, bound to 127.0.0.1 only.
   - A copy was also published as a private claude.ai artifact.
   - Public on GitHub Pages at https://dipsitarout.github.io/inspectai-live/, served from the `gh-pages` branch, which holds only `index.html` and `.nojekyll`.
+  - The Streamlit workstation is deployed on Streamlit Community Cloud at https://inspectai-dipsitarout.streamlit.app/ (from `main`, `dashboard/app.py`); checked 2026-12-08: TestCase1/BG_00 inspected in 17.7 s. Its history database is ephemeral.
   - The full project is on the `main` branch of https://github.com/dipsitarout/inspectai-live.
   - To update the page: rebuild `site/index.html`, then replace `index.html` on `gh-pages`.
 - **Limit:** new photos cannot be inspected on the static page; that needs the Python engine (`run.bat`).

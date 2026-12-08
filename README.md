@@ -5,6 +5,7 @@
 **CAD-to-real assembly inspection: is every part there, and is it where the drawing says it should be?**
 
 [![Live demo](https://img.shields.io/badge/live%20demo-dipsitarout.github.io-1f5fa8?style=for-the-badge)](https://dipsitarout.github.io/inspectai-live/)
+[![Full workstation](https://img.shields.io/badge/full%20workstation-streamlit.app-ff4b4b?style=for-the-badge)](https://inspectai-dipsitarout.streamlit.app/)
 
 ![Python](https://img.shields.io/badge/python-3.11-14273e)
 ![OpenCV](https://img.shields.io/badge/OpenCV-classical%20CV-14273e)
@@ -38,7 +39,7 @@ Everything is explainable, classical computer vision (OpenCV, NumPy, SciPy). No 
 | **Problem statement 1** | Find every CAD component in the photo; report PRESENT / ABSENT / UNCERTAIN per part, highlighted in both images |
 | **Problem statement 2** | Measure position and size deviation against tolerances; design the production architecture ([`docs/architecture.md`](docs/architecture.md)) |
 | **Output** | Per-part verdicts with reasons, deviations, the Assembly Quality Index, CSV / JSON / annotated images, a printable quality certificate |
-| **Interfaces** | Streamlit workstation (8 pages), static live dashboard, command line, Python API |
+| **Interfaces** | [Streamlit workstation](https://inspectai-dipsitarout.streamlit.app/) (8 pages, upload your own photos), [static live dashboard](https://dipsitarout.github.io/inspectai-live/), command line, Python API |
 | **Traceability** | SQLite inspection history, manual approvals, hash-chained audit trail |
 | **Scale** | Batch mode: 10–100 photos in parallel, one summary with recurring-defect heatmap |
 
@@ -144,7 +145,9 @@ flowchart TD
 
 ## Quick start
 
-Requirements: Windows 10/11 and **Python 3.11** (64-bit). No GPU is needed.
+**No install:** the full workstation runs online at **https://inspectai-dipsitarout.streamlit.app/** (free hosting: it sleeps when unused, so the first load can take a minute; history recorded there resets when the app restarts). The [live dashboard](https://dipsitarout.github.io/inspectai-live/) is instant but limited to the supplied photos.
+
+To run locally: Requirements: Windows 10/11 and **Python 3.11** (64-bit). No GPU is needed.
 
 ```bat
 run.bat                 :: first run creates .venv and installs requirements; workstation at http://localhost:8501
