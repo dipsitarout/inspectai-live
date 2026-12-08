@@ -1,0 +1,6 @@
+test_case,image,gt_defective,overall_status,flagged,correct,set
+TestCase1,BG_00.png,False,PASS WITH GEOMETRIC WARNINGS,False,True,calibration
+TestCase1,BG_00_TestImage.png,True,FAIL - MISSING COMPONENTS,True,True,held_out
+TestCase1,BG_00_TestImage2.png,False,PASS WITH GEOMETRIC WARNINGS,False,True,held_out
+TestCase1,BG_00_TestImage3.png,True,REVIEW REQUIRED,True,True,held_out
+TestCase2,BG_00.png,True,REVIEW REQUIRED,True,True,held_out

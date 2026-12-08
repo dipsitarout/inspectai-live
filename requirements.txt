@@ -1,0 +1,13 @@
+# InspectAI runtime dependencies (versions tested on Windows 11, Python 3.11).
+opencv-contrib-python-headless==5.1.0.95
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+matplotlib==3.11.2
+plotly==7.2.0
+streamlit==1.68.0
+pillow==13.0.0
+# Tests
+pytest==9.2.0
+# Optional developer tool (tools/capture_screenshots.py only; uses installed Edge):
+# playwright==1.65.3

@@ -1,0 +1,38 @@
+[theme]
+base = "light"
+primaryColor = "#1f5fa8"
+backgroundColor = "#f3f4f6"
+secondaryBackgroundColor = "#eef1f5"
+textColor = "#1f2933"
+borderColor = "#d5dae1"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "4px"
+buttonRadius = "4px"
+font = "Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFontSizes = ["1.35rem", "1.1rem", "0.98rem", "0.9rem", "0.85rem", "0.8rem"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseFontSize = 14
+metricValueFontSize = "1.35rem"
+metricValueFontWeight = 600
+codeFont = "Consolas, 'Cascadia Mono', 'Courier New', monospace"
+codeFontSize = "0.8rem"
+codeBackgroundColor = "#f6f7f9"
+dataframeBorderColor = "#e2e6eb"
+dataframeHeaderBackgroundColor = "#f1f3f6"
+dataframeHeaderTextColor = "#3b4654"
+linkColor = "#1f5fa8"
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f8"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+port = 8501

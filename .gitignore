@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+*.log
+# local runtime data (not source): inspection history database, caches, uploaded batch photos
+history/*.sqlite
+history/*.sqlite-wal
+history/*.sqlite-shm
+outputs/cache/
+outputs/batch/_uploads/

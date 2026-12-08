@@ -1,0 +1,42 @@
+InspectAI - Inspection Summary
+========================================
+Timestamp (UTC):   2026-12-06T16:32:08+00:00
+Test case:         TestCase1
+Real image:        BG_00_TestImage.png
+CAD / mask / JSON: FG_00.png / Mask_00_00.bmp / 0000.json
+
+OVERALL STATUS:    FAIL - MISSING COMPONENTS
+Completion:        85.7% of inspectable components verified present
+Quality (AQI):     40.0 / 100 - REJECT (2 component(s) missing); presence 0.86, certainty 1.00, position 1.00, dimension 0.83, registration 1.00
+
+Registration:      RELIABLE via chamfer_edge_model (edge alignment 0.605, reliability 1.00)
+
+Components in JSON:            32
+Inspectable in this view:      14
+  PRESENT:                     12
+  ABSENT:                      2
+  UNCERTAIN:                   0
+Not inspectable (occluded):    15
+CAD-data issues (no pixels):   3
+Geometric warnings:            3
+
+Missing components:
+  - [10] large_washer_1 (confidence 1.00)
+  - [24] hex nut style 1 gradeab_iso-7_BRep_1.021 (confidence 1.00)
+
+Requires manual review:
+  none
+
+Family counts (expected visible / detected / missing / uncertain):
+  side_cover                          0 /  0 /  0 /  0   (JSON total 1)
+  box                                 1 /  1 /  0 /  0   (JSON total 1)
+  slanted_plate                       0 /  0 /  0 /  0   (JSON total 1)
+  small_washer                        0 /  0 /  0 /  0   (JSON total 2)
+  large_washer                        5 /  4 /  1 /  0   (JSON total 5)
+  m10_nuts                            0 /  0 /  0 /  0   (JSON total 5)
+  m8_nuts                             1 /  1 /  0 /  0   (JSON total 6)
+  hex_nut_style_1_gradeab_iso_7       7 /  6 /  1 /  0   (JSON total 11)
+
+Timings (s): cad_extraction=2.066, cad_preprocessing=1.198, real_preprocessing=1.445, registration=7.346, detection=23.864, verification_geometry=0.001, total=32.656
+
+Units: registered image pixels (no reference calibration for this photograph). No millimetre claims are made.

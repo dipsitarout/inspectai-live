@@ -1,0 +1,175 @@
+image,test_case,stencil,name,gt,pred,score,group
+BG_00.png,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.8987,calibration_fit
+BG_00.png,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,0.9955,calibration_fit
+BG_00.png,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,0.9707,calibration_fit
+BG_00.png,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00.png,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,6,large_washer_5,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9629,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,8,large_washer_3,PRESENT,PRESENT,0.9992,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,16,M8_nuts_3,PRESENT,UNCERTAIN,0.4094,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_6_26,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,7,large_washer_4,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,0.9878,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_7_25,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,2,box,PRESENT,UNCERTAIN,0.4818,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,7,large_washer_4,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,8,large_washer_3,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,0.7547,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_8_22,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9643,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,9,large_washer_2,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,0.982,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_9_23,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9394,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,10,large_washer_1,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,0.9894,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,0.9903,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_10_24,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9534,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,16,M8_nuts_3,ABSENT,ABSENT,0.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,0.9906,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_16,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,2,box,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9734,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,0.9903,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,0.9903,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,calibration_fit
+BG_00__synthetic_remove_32,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,ABSENT,ABSENT,0.0,calibration_fit
+BG_00_TestImage.png,TestCase1,2,box,PRESENT,PRESENT,0.8165,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9675,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,10,large_washer_1,ABSENT,ABSENT,0.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,ABSENT,ABSENT,0.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage.png,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,2,box,PRESENT,PRESENT,0.8819,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,7,large_washer_4,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,8,large_washer_3,PRESENT,PRESENT,0.9928,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,10,large_washer_1,PRESENT,PRESENT,0.6582,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,16,M8_nuts_3,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage2.png,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,2,box,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,6,large_washer_5,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,7,large_washer_4,PRESENT,PRESENT,0.9996,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,8,large_washer_3,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,9,large_washer_2,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,10,large_washer_1,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,16,M8_nuts_3,PRESENT,UNCERTAIN,0.5997,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,22,hex nut style 1 gradeab_iso-7_BRep_1.019,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,23,hex nut style 1 gradeab_iso-7_BRep_1.020,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,24,hex nut style 1 gradeab_iso-7_BRep_1.021,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,25,hex nut style 1 gradeab_iso-7_BRep_1.017,ABSENT,PRESENT,0.6433,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,26,hex nut style 1 gradeab_iso-7_BRep_1.018,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,27,hex nut style 1 gradeab_iso-7_BRep_1.003,PRESENT,PRESENT,1.0,held_out_supplied_TestCase1
+BG_00_TestImage3.png,TestCase1,32,hex nut style 1 gradeab_iso-7_BRep_1.028,PRESENT,PRESENT,0.9428,held_out_supplied_TestCase1
+BG_00.png,TestCase2,2,Side cover-1,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,15,Bolts_M10_5,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,19,Bolts_M10_1,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,28,Bolts_M8_4,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,29,Bolts_M8_3,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,30,Bolts_M8_2,ABSENT,PRESENT,0.6367,held_out_supplied_TestCase2
+BG_00.png,TestCase2,31,Bolts_M8_1,ABSENT,UNCERTAIN,0.0,held_out_supplied_TestCase2
+BG_00.png,TestCase2,32,Box,PRESENT,PRESENT,1.0,held_out_supplied_TestCase2
+BG_00__synthetic_remove_28,TestCase2,2,Side cover-1,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_28,TestCase2,15,Bolts_M10_5,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_28,TestCase2,19,Bolts_M10_1,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_28,TestCase2,28,Bolts_M8_4,ABSENT,ABSENT,0.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_28,TestCase2,29,Bolts_M8_3,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_28,TestCase2,32,Box,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,2,Side cover-1,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,15,Bolts_M10_5,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,19,Bolts_M10_1,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,28,Bolts_M8_4,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,29,Bolts_M8_3,ABSENT,ABSENT,0.0,held_out_synthetic_TestCase2
+BG_00__synthetic_remove_29,TestCase2,32,Box,PRESENT,PRESENT,1.0,held_out_synthetic_TestCase2

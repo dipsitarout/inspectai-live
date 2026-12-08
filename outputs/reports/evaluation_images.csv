@@ -1,0 +1,6 @@
+test_case,image,gt_defective,overall_status,flagged,correct,aqi,aqi_grade,aqi_defect_accepted,set
+TestCase1,BG_00.png,False,PASS WITH GEOMETRIC WARNINGS,False,True,82.5,ACCEPT WITH DEVIATIONS,False,calibration
+TestCase1,BG_00_TestImage.png,True,FAIL - MISSING COMPONENTS,True,True,40.0,REJECT,False,real_held_out
+TestCase1,BG_00_TestImage2.png,False,REVIEW REQUIRED,True,False,75.0,REVIEW,False,real_held_out
+TestCase1,BG_00_TestImage3.png,True,REVIEW REQUIRED,True,True,64.7,REVIEW,False,real_held_out
+TestCase2,BG_00.png,True,REVIEW REQUIRED,True,True,60.2,REVIEW,False,real_held_out

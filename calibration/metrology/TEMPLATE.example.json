@@ -1,0 +1,16 @@
+{
+  "_comment": "Example structure only. NOT a real calibration: the numbers below are placeholders. Copy to <TestCase>.json and replace every value with real measurements.",
+  "test_case": "TestCaseX",
+  "images": ["BG_00.png"],
+  "method": "plane_homography",
+  "plane": "front face of the main panel",
+  "points": [
+    {"image_px": [1000.0, 800.0], "plane_mm": [0.0, 0.0]},
+    {"image_px": [3000.0, 820.0], "plane_mm": [400.0, 0.0]},
+    {"image_px": [2980.0, 2300.0], "plane_mm": [400.0, 300.0]},
+    {"image_px": [1020.0, 2280.0], "plane_mm": [0.0, 300.0]}
+  ],
+  "pick_sigma_px": 1.5,
+  "reference_sigma_mm": 0.05,
+  "source": "REPLACE: who measured, instrument, date"
+}

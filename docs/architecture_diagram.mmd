@@ -1,0 +1,48 @@
+%% InspectAI - production architecture (Problem Statement 2).
+%% Solid boxes with [IMPL] exist in the current prototype; the rest are proposed.
+flowchart LR
+    subgraph ENG["Engineering systems"]
+        PLM[("PLM / CAD vault<br/>STEP, JT, BOM")]
+    end
+
+    subgraph CADS["CAD side (offline, per product revision)"]
+        L1["1 CAD ingestion<br/>[IMPL: stencil mask + JSON]"]
+        L2["2 CAD geometry &amp; projection service<br/>[IMPL: 2D component extraction;<br/>PROPOSED: 3D render per camera pose]"]
+    end
+
+    subgraph CELL["Inspection cell (edge, per station)"]
+        L3["3 Camera acquisition<br/>[PROPOSED: GigE Vision / USB3, HW trigger]"]
+        L4["4 Camera calibration<br/>[PROPOSED: intrinsics + hand-eye / fixture pose]"]
+        L5["5 Image preprocessing<br/>[IMPL]"]
+        L6["6 CAD-to-real registration<br/>[IMPL: chamfer + features + piecewise]"]
+        L7["7 Component detection &amp; segmentation<br/>[IMPL: oriented chamfer search + cues]"]
+        L8["8 Geometric measurement engine<br/>[IMPL: 2D E_p / E_d in px;<br/>PROPOSED: mm via calibration]"]
+        L9["9 Tolerance evaluation engine<br/>[IMPL: global px / % tolerances;<br/>PROPOSED: per-feature GD&amp;T]"]
+        L10["10 Quality decision engine<br/>[IMPL: PRESENT/ABSENT/UNCERTAIN + overall]"]
+    end
+
+    subgraph PLANT["Plant / enterprise"]
+        L11[("11 Inspection database<br/>[IMPL: CSV/JSON + PNG;<br/>PROPOSED: PostgreSQL + object store]")]
+        L12["12 Reporting dashboard<br/>[IMPL: Streamlit]"]
+        L13["13 MES / ERP integration<br/>[PROPOSED: REST / OPC UA / ISA-95]"]
+        L14["14 Production-line PLC integration<br/>[PROPOSED: OPC UA / Profinet I/O]"]
+    end
+
+    PLM --> L1 --> L2
+    L2 -- "expected components,<br/>label maps, tolerances" --> L6
+    L2 --> L9
+    L14 -- "part-in-position trigger" --> L3
+    L3 -- "raw frame + metadata" --> L5
+    L4 -- "K, distortion, pose" --> L5
+    L4 --> L8
+    L5 -- "prepared image" --> L6
+    L6 -- "homography / pose,<br/>reliability" --> L7
+    L7 -- "evidence per component" --> L10
+    L7 -- "placements" --> L8
+    L8 -- "deviations" --> L9
+    L9 -- "tolerance verdicts" --> L10
+    L10 -- "OK / NOK / REVIEW" --> L14
+    L10 --> L11
+    L11 --> L12
+    L11 --> L13
+    L13 -- "order, serial, revision" --> L1

@@ -1,0 +1,33 @@
+stencil,name,family,kind,visibility,area_px,clean_area_px,n_regions,n_solid_regions,dominant_area_px,bbox,centroid,aspect_ratio,circularity,solidity,extent,notes
+1,Side cover 2,side_cover,panel,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+2,Side cover-1,side_cover,panel,VISIBLE,543870,543870,1,1,543870,"[1038, 622, 877, 698]","[1470.61, 968.41]",1.2564,0.7929,0.9977,0.8885,
+3,Large_washer-2,large_washer,washer,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+4,Large_washer-3,large_washer,washer,FRINGE_ONLY,40,0,19,0,10,"[547, 1337, 39, 132]","[558.12, 1426.28]",0.2955,0.0,,0.0078,"Only boundary/anti-aliasing fragments visible (19 regions, largest 10 px): occluded in this CAD view"
+5,Large_washer-4,large_washer,washer,FRINGE_ONLY,37,0,24,0,5,"[504, 435, 38, 125]","[510.43, 505.95]",0.304,,,0.0078,"Only boundary/anti-aliasing fragments visible (24 regions, largest 5 px): occluded in this CAD view"
+6,Large_washer-5,large_washer,washer,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+7,Large_washer-1,large_washer,washer,FRINGE_ONLY,58,0,29,0,11,"[547, 1332, 27, 136]","[553.29, 1397.22]",0.1985,0.0,,0.0158,"Only boundary/anti-aliasing fragments visible (29 regions, largest 11 px): occluded in this CAD view"
+8,Small_Washer_2,small_washer,washer,FRINGE_ONLY,1513,30,263,1,30,"[534, 288, 1839, 1324]","[1422.57, 968.68]",1.389,0.0,,0.0006,"Only boundary/anti-aliasing fragments visible (263 regions, largest 30 px): occluded in this CAD view"
+9,Small_Washer_1,small_washer,washer,FRINGE_ONLY,1000,209,265,8,32,"[504, 413, 1411, 907]","[1436.92, 918.27]",1.5557,0.0,,0.0008,"Only boundary/anti-aliasing fragments visible (265 regions, largest 32 px): occluded in this CAD view; 8 disconnected solid regions"
+10,Nuts_M10_5,nuts_m10,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+11,Nuts_M10_4,nuts_m10,hex_fastener,FRINGE_ONLY,24,0,16,0,3,"[547, 1359, 28, 109]","[552.17, 1421.71]",0.2569,,,0.0079,"Only boundary/anti-aliasing fragments visible (16 regions, largest 3 px): occluded in this CAD view"
+12,Nuts_M10_3,nuts_m10,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+13,Nuts_M10_2,nuts_m10,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+14,Nuts_M10_1,nuts_m10,hex_fastener,FRINGE_ONLY,60,0,26,0,17,"[504, 413, 41, 147]","[513.65, 480.02]",0.2789,,,0.01,"Only boundary/anti-aliasing fragments visible (26 regions, largest 17 px): occluded in this CAD view"
+15,Bolts_M10_5,bolts_m10,hex_fastener,VISIBLE,4292,4079,138,1,4079,"[548, 1332, 37, 136]","[566.61, 1403.26]",0.2721,0.4826,0.9763,0.8106,
+16,Bolts_M10_4,bolts_m10,hex_fastener,FRINGE_ONLY,1746,0,366,0,16,"[534, 288, 1838, 1324]","[1529.8, 890.73]",1.3882,0.0,,0.0007,"Only boundary/anti-aliasing fragments visible (366 regions, largest 16 px): occluded in this CAD view"
+17,Bolts_M10_3,bolts_m10,hex_fastener,FRINGE_ONLY,787,50,98,2,25,"[539, 413, 1377, 908]","[1472.83, 952.02]",1.5165,0.0,,0.0006,"Only boundary/anti-aliasing fragments visible (98 regions, largest 25 px): occluded in this CAD view; 2 disconnected solid regions"
+18,Bolts_M10_2,bolts_m10,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+19,Bolts_M10_1,bolts_m10,hex_fastener,VISIBLE,4752,4715,7,1,4715,"[505, 413, 41, 147]","[525.27, 484.21]",0.2789,0.477,0.9738,0.7823,
+20,Nuts_M8_6,nuts_m8,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+21,Nuts_M8_5,nuts_m8,hex_fastener,FRINGE_ONLY,66,0,50,0,10,"[1080, 1167, 116, 134]","[1136.38, 1236.5]",0.8657,,,0.0042,"Only boundary/anti-aliasing fragments visible (50 regions, largest 10 px): occluded in this CAD view"
+22,Nuts_M8_4,nuts_m8,hex_fastener,FRINGE_ONLY,122,0,58,0,9,"[539, 414, 1333, 881]","[1390.55, 983.29]",1.5131,,,0.0001,"Only boundary/anti-aliasing fragments visible (58 regions, largest 9 px): occluded in this CAD view"
+23,Nuts_M8_3,nuts_m8,hex_fastener,FRINGE_ONLY,129,40,56,1,40,"[580, 650, 613, 812]","[1018.74, 879.88]",0.7549,0.0,,0.0003,"Only boundary/anti-aliasing fragments visible (56 regions, largest 40 px): occluded in this CAD view"
+24,Nuts_M8_2,nuts_m8,hex_fastener,FRINGE_ONLY,2267,203,366,8,26,"[535, 288, 1837, 1324]","[1459.28, 952.05]",1.3875,0.0,,0.0009,"Only boundary/anti-aliasing fragments visible (366 regions, largest 26 px): occluded in this CAD view; 8 disconnected solid regions"
+25,Nuts_M8_1,nuts_m8,hex_fastener,FRINGE_ONLY,30,0,6,0,5,"[540, 429, 6, 119]","[542.5, 487.83]",0.0504,0.0,,0.042,"Only boundary/anti-aliasing fragments visible (6 regions, largest 5 px): occluded in this CAD view"
+26,Bolts_M8_6,bolts_m8,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+27,Bolts_M8_5,bolts_m8,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+28,Bolts_M8_4,bolts_m8,hex_fastener,VISIBLE,11937,11900,7,1,11900,"[1080, 1167, 116, 135]","[1137.74, 1234.07]",0.8593,0.8367,0.9899,0.7599,
+29,Bolts_M8_3,bolts_m8,hex_fastener,VISIBLE,11617,11580,7,1,11580,"[1753, 1164, 119, 131]","[1811.81, 1229.16]",0.9084,0.835,0.9875,0.7428,
+30,Bolts_M8_2,bolts_m8,hex_fastener,VISIBLE,12172,12172,1,1,12172,"[1073, 651, 120, 136]","[1132.14, 718.26]",0.8824,0.8255,0.9889,0.7458,
+31,Bolts_M8_1,bolts_m8,hex_fastener,VISIBLE,12333,12333,1,1,12333,"[1766, 658, 123, 134]","[1827.57, 724.77]",0.9179,0.831,0.9874,0.7483,
+32,Box,box,panel,VISIBLE,1683406,1683406,1,1,1683406,"[535, 288, 1837, 1324]","[1429.02, 934.58]",1.3875,0.7505,0.9987,0.6921,

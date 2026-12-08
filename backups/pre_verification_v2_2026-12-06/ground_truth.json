@@ -1,0 +1,43 @@
+{
+  "_description": "Manually verified ground truth for the supplied real photographs. The dataset ships no annotations for the photos, so these labels were established by the developer and MUST be confirmed by the dataset owner before being treated as authoritative.",
+  "_method": [
+    "1. Pixel-difference analysis of every variant against BG_00.png (|diff| > 40 on any channel, 5x5 opening, regions >= 500 px) localises every edit.",
+    "2. Each changed region was cropped side-by-side with BG_00 and the CAD mask outline and inspected visually.",
+    "3. Only components whose CAD mask has a solid visible region (visibility VISIBLE) are labelled; occluded / fringe-only / empty components cannot be judged from this view and are excluded.",
+    "4. TestCase2 has no edited variant; each expected component location was cropped from the photo with the placed CAD outline drawn on it and compared with the CAD render."
+  ],
+  "_status_vocabulary": "PRESENT | ABSENT. Components not listed under 'absent' are PRESENT.",
+  "TestCase1": {
+    "BG_00.png": {
+      "absent": [],
+      "notes": "Baseline photograph; every visible component is physically present."
+    },
+    "BG_00_TestImage.png": {
+      "absent": [
+        10,
+        24
+      ],
+      "notes": "Top-right large washer (large_washer_1, stencil 10) and its bolt head (hex ... BRep_1.021, stencil 24) are painted over with the plate colour: both missing. Changed region x=2648-2949, y=876-1145."
+    },
+    "BG_00_TestImage2.png": {
+      "absent": [],
+      "notes": "Top-right washer + bolt head were erased and re-pasted rotated, with a small displacement (roughly 5-10 px by visual estimate; not precisely measurable). Both are physically present. Paint smudges surround the re-pasted part."
+    },
+    "BG_00_TestImage3.png": {
+      "absent": [
+        25
+      ],
+      "notes": "Top-left bolt head (hex ... BRep_1.017, stencil 25) has its face covered by brown scribbles; the washer (stencil 7) is intact. Labelled ABSENT (head not verifiable / defaced) following the evident intent of the edit. This is the most ambiguous label in the set: the head silhouette is still partly visible under the marks."
+    }
+  },
+  "TestCase2": {
+    "BG_00.png": {
+      "absent": [
+        30,
+        31
+      ],
+      "notes": "Upper two M8 bolt positions on the side cover (Bolts_M8_2 = 30, Bolts_M8_1 = 31) show empty holes with a raised boss - no bolt head - while the CAD render shows bolts there: both missing. Lower two M8 bolts (28, 29) are present; their real heads appear larger than the CAD heads (hex outline beyond the CAD silhouette). The two M10 bolt ends on the left box edge (15, 19) are present."
+    }
+  },
+  "_revision": "2026-12-06: TestCase2 corrected. An earlier revision of this file listed nothing absent for TestCase2/BG_00.png; close inspection of crops at the expected locations showed that the two upper M8 bolt positions (stencils 30 and 31) are empty holes in the photograph."
+}

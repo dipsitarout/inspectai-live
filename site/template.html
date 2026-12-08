@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InspectAI Live</title>
+<meta name="claude:search" content="Interactive inspection dashboard for CAD-to-photo assembly checking. Pick a photographed assembly, move decision thresholds and tolerances, and watch each component's present, missing or review verdict, its outline on the photo and the assembly quality grade update live. Also shows held-out and stress-test results. A quality-control workstation or inspection console.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fa8'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm inspection console, like a good pricing tool, figures first
+   IDEA an inspection station's screen: the photographed assembly with every expected part outlined and judged
+   PICTURE the photo with live part outlines (green present, red missing, amber review), clickable
+   COLOUR white panels on a light grey ground, navy ink, InspectAI blue accent, status green / red / amber
+   TYPE Inter throughout, heavy weights for figures
+   LAYOUT inputs left, KPI cards and verdict right; photo + part detail below; stacks to one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f6,#0f141b);--panel:light-dark(#ffffff,#171e27);--alt:light-dark(#f7f8fa,#1d2530);--ink:light-dark(#14273e,#e6ebf1);--muted:light-dark(#5f6b7a,#9aa6b4);--line:light-dark(#d5dae1,#2b3542);--soft:light-dark(#e5e8ec,#232c37);--acc:light-dark(#1f5fa8,#6aa5ec);--accs:light-dark(#e8f0fa,#1b2a3d);--ok:light-dark(#1e7d46,#4cc283);--okt:light-dark(#e6f4ec,#14301f);--bad:light-dark(#c0392b,#f07a6c);--badt:light-dark(#fbeaea,#3a1b19);--rev:light-dark(#b26a00,#f0a63c);--revt:light-dark(#fdf3e2,#36280f);--ban:light-dark(#14273e,#0a0f15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:auto;display:flex;align-items:center;gap:8px 28px;padding:12px max(3vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--ink);text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1f5fa8,#14273e);display:grid;place-items:center;color:#fff;font:800 14px Inter,sans-serif;font-style:normal}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:9px 14px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--alt)}nav a.on{background:var(--accs);color:var(--acc)}
+.eng{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--muted)}
+.eng b{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.banner{background:var(--ban);color:#e6ebf1;text-align:center;font-size:14px;padding:9px 16px}
+main{max-width:1320px;margin:auto;padding:28px max(3vw,16px) 56px}
+h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 12px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 24px;max-width:75ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}label:first-child{margin-top:0}
+select,input[type=number]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+select:focus,input:focus,button:focus-visible,.prt:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rng{display:flex;align-items:center;gap:12px}.rng input{flex:1;accent-color:var(--acc);height:44px}
+.rng output{font-weight:700;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.btn{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer;width:100%;margin-top:16px}
+.btn:hover{background:var(--alt)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:16px}.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.note{margin-top:18px;border-radius:10px;background:var(--alt);padding:12px 14px;font-size:14px;color:var(--muted)}
+.note b{color:var(--ink)}
+.xp{display:none;margin-top:12px;font-size:13px;font-weight:600;color:var(--rev);background:var(--revt);border-radius:8px;padding:8px 10px}.xp.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.kpi small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.kpi strong{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:4px 0 2px;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--muted)}
+.verdict{margin-top:16px;border-radius:16px;padding:22px 24px;border:1px solid var(--line);background:var(--alt)}
+.verdict.g-ok{background:linear-gradient(120deg,var(--okt),var(--panel))}.verdict.g-rev{background:linear-gradient(120deg,var(--revt),var(--panel))}.verdict.g-bad{background:linear-gradient(120deg,var(--badt),var(--panel))}
+.vh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.vh h3{margin:0;font-size:22px}.vh p{margin:2px 0 0;color:var(--muted)}
+.chip{display:inline-block;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid}
+.c-ok{color:var(--ok);background:var(--okt);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.c-bad{color:var(--bad);background:var(--badt);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.c-rev{color:var(--rev);background:var(--revt);border-color:color-mix(in srgb,var(--rev) 35%,transparent)}
+.c-na{color:var(--muted);background:var(--alt);border-color:var(--line)}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px 18px;margin:16px 0 6px}
+.sub div{font-size:13px;color:var(--muted)}.sub i{display:block;height:6px;border-radius:3px;background:var(--soft);margin-top:5px;overflow:hidden}.sub i b{display:block;height:100%;background:var(--acc)}
+.say{font-size:17px;margin:12px 0 0}.say .bad{color:var(--bad);font-weight:700}.say .ok{color:var(--ok);font-weight:700}
+.lc>*+*{margin-top:20px}
+.mini{display:none;max-width:1320px;margin:auto;padding:8px max(3vw,16px);font-size:14px;font-weight:600;border-top:1px solid var(--soft)}
+.work{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.photo{position:relative;border-radius:12px;overflow:hidden;background:#000;line-height:0}
+.photo img{width:100%;height:auto;display:block;opacity:.92}
+.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.prt{cursor:pointer;fill-opacity:.14;stroke-width:3;vector-effect:non-scaling-stroke;outline:none}
+.prt:hover,.prt.sel{fill-opacity:.32;stroke-width:5}
+.prt.big{fill-opacity:.03;stroke-width:2}.prt.big:hover,.prt.big.sel{fill-opacity:.1;stroke-width:3}
+.gt{fill:none;stroke:#fff;stroke-dasharray:6 5;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.tag{font:700 22px Inter,sans-serif;paint-order:stroke;stroke:#000;stroke-width:5px;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px}
+.det h3{margin:0 0 2px;font-size:19px}.det .muted{color:var(--muted);font-size:14px}
+.stage{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.stage .tr{position:relative;height:10px;border-radius:5px;background:var(--soft)}
+.stage .tr b{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--acc)}
+.stage.lim .tr b{background:var(--rev)}.stage.lim{font-weight:700}
+.stage .tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.stage em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-top:12px}.kv dt{color:var(--muted)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--alt)}tr.sel{background:var(--accs)!important}
+.miss{color:var(--bad);font-weight:700}
+.sec{margin-top:20px}
+.bars .r{display:grid;grid-template-columns:11em minmax(0,1fr) 4.5em;gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.stk{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--soft)}.stk i{display:block;height:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;padding:12px 0 12px 44px;position:relative;border-bottom:1px solid var(--soft)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:14px}
+.view{display:none}.view.on{display:block}
+footer{max-width:1320px;margin:auto;padding:0 max(3vw,16px) 40px;font-size:13px;color:var(--muted)}
+@media(max-width:1000px){.grid,.work,.two{grid-template-columns:minmax(0,1fr)}.eng{margin-left:0}.grid{display:flex;flex-direction:column;gap:20px}.lc{display:contents}.rc{order:1}.det{order:2;margin-top:0!important}#f{order:3}.mini{display:block}.eng{display:none}}
+@media(max-width:600px){.row2{grid-template-columns:1fr 1fr}.bars .r{grid-template-columns:7.5em minmax(0,1fr) 3.6em}.stage{grid-template-columns:7.5em minmax(0,1fr) 2.8em}.tag{font-size:30px}table{font-size:13px}th,td{padding:7px 5px}}
+@media(prefers-reduced-motion:no-preference){.stage .tr b,.sub i b,.kpi strong{transition:width .25s ease,color .2s}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#inspect"><i>IA</i>InspectAI</a>
+  <nav><a href="#inspect" data-v="inspect">Inspect</a><a href="#results" data-v="results">Results</a><a href="#how" data-v="how">How it works</a></nav>
+  <div class="eng"><b></b>Decisions re-run in your browser</div>
+</div><div class="mini" id="mini"></div><div class="banner">Candidate prototype · CAD-to-real assembly inspection on the supplied sample dataset · image analysis precomputed by the Python engine</div></header>
+
+<main>
+<section class="view" id="v-inspect">
+  <h1>Inspect an assembly</h1>
+  <p class="lead">Pick a photograph and move any setting: every verdict, tolerance check and quality grade is recomputed as you change it.</p>
+  <div class="grid">
+    <div class="lc">
+    <form class="panel" id="f" autocomplete="off">
+      <label for="photo">Photograph</label>
+      <select id="photo"></select>
+      <p class="hint" id="pnote"></p>
+      <label for="pt">Present if evidence score ≥</label>
+      <div class="rng"><input type="range" id="pt" min="0.30" max="0.95" step="0.01"><output id="pto"></output></div>
+      <label for="at">Missing if strongest cue ≤</label>
+      <div class="rng"><input type="range" id="at" min="0.05" max="0.60" step="0.01"><output id="ato"></output></div>
+      <div class="row2">
+        <div><label for="tp">Position tol. (px)</label><input type="number" id="tp" min="1" max="500" step="1"></div>
+        <div><label for="td">Size tol. (%)</label><input type="number" id="td" min="0.5" max="100" step="0.5"></div>
+      </div>
+      <div class="chk"><input type="checkbox" id="gtc" checked><label for="gtc" style="margin:0">Show ground truth on the photo</label></div>
+      <div class="xp" id="xp">Exploratory settings: results differ from the calibrated configuration.</div>
+      <button type="button" class="btn" id="reset">Reset to calibrated defaults</button>
+      <p class="hint" id="cal"></p>
+      <div class="note"><b>Inspecting a new photo</b> needs the image analysis of the Python engine: <code>run.bat</code> (dashboard with upload and batch mode) or <code>python main.py --batch photos/ --case TestCase1</code>.</div>
+    </form>
+    <div class="panel det" id="det"></div>
+    </div>
+    <div class="rc">
+      <div class="kpis" id="kpis"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="panel sec"><div class="photo" id="ph"></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Present</span><span><i style="background:var(--bad)"></i>Missing (expected outline)</span><span><i style="background:var(--rev)"></i>Needs review</span><span><i style="border:2px dashed var(--muted)"></i>Ground truth: missing</span><span>Click a part for its evidence</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel sec"><h2 id="tt">Components</h2><div class="scroll"><table id="tbl"></table></div></div>
+</section>
+
+<section class="view" id="v-results">
+  <h1>Missing parts are caught; empty holes and defaced heads are not yet</h1>
+  <p class="lead">Measured with the calibrated configuration. The four evaluation tracks are reported separately and never pooled. Synthetic edits are controlled tests of the decision logic, not photographs of real defective assemblies.</p>
+  <div class="panel"><h2>Real held-out photographs</h2><div class="scroll"><table id="realt"></table></div>
+    <p class="hint">TestCase1's held-out photos are edited copies of the calibration exposure; TestCase2 is the only independently photographed assembly. Labels were set by the developer and await confirmation by the dataset owner.</p></div>
+  <div class="two sec">
+    <div class="panel"><h2>Synthetic defects: what happened to each planted defect</h2><div class="bars" id="defb"></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Reported missing</span><span><i style="background:var(--rev)"></i>Sent to review</span><span><i style="background:var(--bad)"></i>Passed as present</span></div></div>
+    <div class="panel"><h2>Stress conditions: present parts kept present</h2><div class="bars" id="strb"></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Present</span><span><i style="background:var(--rev)"></i>Review</span><span><i style="background:var(--bad)"></i>Wrongly missing</span></div></div>
+  </div>
+  <div class="panel sec"><h2>Automated tests</h2><p id="tests" style="margin:0"></p></div>
+</section>
+
+<section class="view" id="v-how">
+  <h1>How it works</h1>
+  <p class="lead">The CAD reference says which parts should be where. The photo is aligned to it, each expected part is searched for, and a non-compensatory rule turns the measured evidence into a verdict.</p>
+  <div class="two">
+    <div class="panel"><h2>Pipeline</h2><ol class="steps">
+      <li><b>CAD components</b> from the stencil mask and JSON: position, outline and size of every part, and whether it is visible in this view.</li>
+      <li><b>Registration</b>: the photo is aligned to the CAD drawing (edge model, feature matching, per-panel refinement); its reliability is scored.</li>
+      <li><b>Detection</b>: each part's oriented outline is searched near its expected place (position, ±10 % size, spin for hex heads).</li>
+      <li><b>Evidence</b>: edge support, contour completeness and comparison with identical sibling parts in the same photo.</li>
+      <li><b>Decision</b> (re-run here): score = weakest stage. Present needs every stage strong; missing needs every cue weak and a reliable alignment; anything else goes to review.</li>
+      <li><b>Geometry and grade</b> (re-run here): position and size deviations against tolerances, then the Assembly Quality Index.</li>
+    </ol></div>
+    <div class="panel"><h2>Assembly quality grade</h2>
+      <p style="margin-top:0">Decision first, score second: the grade comes from hard gates, and the score is capped so it can never look better than the grade.</p>
+      <div class="scroll"><table><thead><tr><th>Gate (first that applies)</th><th>Grade</th><th class="n">AQI</th></tr></thead><tbody>
+        <tr><td>Alignment failed</td><td><span class="chip c-na">NOT ASSESSABLE</span></td><td class="n">none</td></tr>
+        <tr><td>Any part missing</td><td><span class="chip c-bad">REJECT</span></td><td class="n">≤ 40</td></tr>
+        <tr><td>Any part needs review, or alignment not reliable</td><td><span class="chip c-rev">REVIEW</span></td><td class="n">≤ 75</td></tr>
+        <tr><td>Any geometric warning</td><td><span class="chip c-rev">ACCEPT WITH DEVIATIONS</span></td><td class="n">≤ 90</td></tr>
+        <tr><td>Otherwise</td><td><span class="chip c-ok">ACCEPT</span></td><td class="n">≤ 100</td></tr>
+      </tbody></table></div>
+      <p class="hint">AQI = 100 × presence × certainty × position × size × registration reliability. Caps and penalty curve are a policy choice, not fitted.</p>
+      <h2 style="margin-top:22px">What runs where</h2>
+      <p style="margin:0">Image analysis (alignment, outline search, evidence) ran once in the Python engine on each supplied photo. This page re-runs the decision layer as a JavaScript port of <code>verification_engine.py</code>, <code>geometric_inspection.py</code> and <code>quality_index.py</code>; a parity check confirms it reproduces Python's verdicts, reasons, geometry status, grade and AQI on <span id="par"></span>. Measurements are in registered pixels and percent: the dataset has no reference scale, so no millimetres are claimed.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="foot"></footer>
+
+<script>/*__ENGINE__*/</script>
+<script>
+{
+const D = /*__DATA__*/null;
+const E = window.InspectEngine;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const V0 = D.config.verification, T0 = D.config.tolerance;
+const CHIP = { PRESENT: "c-ok", ABSENT: "c-bad", UNCERTAIN: "c-rev", ACCEPT: "c-ok", "ACCEPT WITH DEVIATIONS": "c-rev", REVIEW: "c-rev", REJECT: "c-bad", "NOT ASSESSABLE": "c-na", RELIABLE: "c-ok", DEGRADED: "c-rev", FAILED: "c-bad" };
+const LABEL = { PRESENT: "Present", ABSENT: "Missing", UNCERTAIN: "Review" };
+const COL = { PRESENT: "var(--ok)", ABSENT: "var(--bad)", UNCERTAIN: "var(--rev)" };
+const STAGE = { edge_support: "Edge support", completeness: "Contour", edge_vs_peers: "Edge vs peers", completeness_vs_peers: "Contour vs peers", size_consistency: "Size", inner_opening: "Inner opening", shape_hex_vs_round: "Hex vs round" };
+const GEO = { WITHIN_TOLERANCE: "within tolerance", POSITION_WARNING: "position warning", DIMENSION_WARNING: "size warning", POSITION_AND_DIMENSION_WARNING: "position + size warning", NOT_MEASURED: "not measured" };
+const NOTES = { "TestCase1/BG_00.png": "calibration photo", "TestCase1/BG_00_TestImage.png": "washer + head painted over", "TestCase1/BG_00_TestImage2.png": "part re-pasted, all present", "TestCase1/BG_00_TestImage3.png": "scribbled head", "TestCase2/BG_00.png": "independent photo, 2 empty holes" };
+const chip = (s, t) => `<span class="chip ${CHIP[s] || "c-na"}">${esc(t || LABEL[s] || s)}</span>`;
+const f = (x, n = 2) => (x === null || x === undefined ? "—" : Number(x).toFixed(n));
+let st = { i: 4, pt: V0.present_threshold, at: V0.absent_threshold, tp: T0.position_tol_px, td: T0.dimension_tol_pct, gt: true, sel: null };
+try { Object.assign(st, JSON.parse(localStorage.getItem("inspectai-live") || "{}")); } catch (e) { }
+if (!(st.i >= 0 && st.i < D.photos.length)) st.i = 0;
+
+$("photo").innerHTML = D.photos.map((p, i) => `<option value="${i}">${esc(p.case)} · ${esc(p.photo)}</option>`).join("");
+$("cal").textContent = `Calibrated: present ≥ ${V0.present_threshold.toFixed(2)}, missing ≤ ${V0.absent_threshold.toFixed(2)}, ${T0.position_tol_px} px, ${T0.dimension_tol_pct} %.`;
+
+function sync() { $("photo").value = st.i; $("pt").value = st.pt; $("at").value = st.at; $("tp").value = st.tp; $("td").value = st.td; $("gtc").checked = st.gt; }
+function poly(p) { return p.map((q) => q.join(",")).join(" "); }
+
+function render() {
+  st.at = Math.min(st.at, st.pt);
+  $("pto").textContent = (+st.pt).toFixed(2); $("ato").textContent = (+st.at).toFixed(2); $("at").value = st.at;
+  try { localStorage.setItem("inspectai-live", JSON.stringify(st)); } catch (e) { }
+  const p = D.photos[st.i];
+  $("pnote").textContent = NOTES[`${p.case}/${p.photo}`] || "";
+  const vc = Object.assign({}, V0, { present_threshold: +st.pt, absent_threshold: +st.at });
+  const tc = Object.assign({}, T0, { position_tol_px: +st.tp, dimension_tol_pct: +st.td });
+  const r = E.decide(p, vc, tc, D.config.quality), q = r.quality, c = r.counts;
+  $("xp").classList.toggle("on", vc.present_threshold !== V0.present_threshold || vc.absent_threshold !== V0.absent_threshold || tc.position_tol_px !== T0.position_tol_px || tc.dimension_tol_pct !== T0.dimension_tol_pct);
+  const gk = q.grade === "ACCEPT" ? "ok" : q.grade === "REJECT" ? "bad" : "rev";
+  $("kpis").innerHTML = [
+    ["Quality grade", q.aqi === null ? "—" : f(q.aqi, 1), q.grade, gk === "ok" ? "var(--ok)" : gk === "bad" ? "var(--bad)" : "var(--rev)"],
+    ["Present", `${c.present}/${c.inspectable}`, "inspectable parts", "var(--ok)"],
+    ["Missing", c.absent, c.absent ? "critical" : "none found", c.absent ? "var(--bad)" : ""],
+    ["Needs review", c.uncertain, "manual check", c.uncertain ? "var(--rev)" : ""],
+  ].map(([l, v, s, col]) => `<div class="kpi"><small>${l}</small><strong style="color:${col || "inherit"}">${esc(v)}</strong><span>${esc(s)}</span></div>`).join("");
+  $("mini").innerHTML = `${chip(q.grade)} AQI ${q.aqi === null ? "—" : f(q.aqi, 1)} · ${c.present} present · ${c.absent} missing · ${c.uncertain} review`;
+  const missGT = r.rows.filter((x) => x.comp.gt === "ABSENT");
+  const passed = missGT.filter((x) => x.v.status === "PRESENT"), falseMiss = r.rows.filter((x) => x.comp.gt === "PRESENT" && x.v.status === "ABSENT");
+  let gtLine = `Ground truth: ${missGT.length ? "missing " + missGT.map((x) => "#" + x.id).join(", ") : "every visible part present"}. `;
+  if (passed.length) gtLine += `<span class="bad">Missed: ${passed.map((x) => "#" + x.id).join(", ")} passed as present.</span> `;
+  if (falseMiss.length) gtLine += `<span class="bad">False alarm: ${falseMiss.map((x) => "#" + x.id).join(", ")} reported missing.</span> `;
+  if (!passed.length && !falseMiss.length) gtLine += `<span class="ok">No missing part passed and no false alarm.</span>`;
+  const sub = Object.entries(q.sub).map(([k, v]) => `<div>${k} ${f(v, 2)}<i><b style="width:${Math.round(v * 100)}%"></b></i></div>`).join("");
+  $("verdict").className = "verdict g-" + gk;
+  $("verdict").innerHTML = `<div class="vh"><div><h3>${esc(p.case)} · ${esc(p.photo)}</h3><p>${esc(r.overall)} · registration ${esc(p.reg.status)} (${f(p.reg.reliability, 2)}) · ${p.not_inspectable} parts not visible in this view</p></div>${chip(q.grade)}</div>
+    <div class="sub">${sub}</div>
+    <p class="say">${c.inspectable} inspectable parts: ${c.present} present, ${c.absent} missing, ${c.uncertain} need review${c.geometric_warnings ? `, ${c.geometric_warnings} geometric warning(s)` : ""}. Gate: ${esc(q.gate)}.</p>
+    <p class="say">${gtLine}</p>`;
+  if (st.sel === null || !r.rows.some((x) => x.id === st.sel)) {
+    const pick = r.rows.find((x) => x.v.status === "ABSENT") || r.rows.find((x) => x.comp.gt === "ABSENT") || r.rows.find((x) => x.v.status === "UNCERTAIN") || r.rows[0];
+    st.sel = pick ? pick.id : null;
+  }
+  const shapes = r.rows.map((x) => {
+    const pl = x.v.status === "ABSENT" ? x.comp.exp_poly : (x.comp.det_poly || x.comp.exp_poly);
+    if (!pl) return "";
+    const gt = st.gt && x.comp.gt === "ABSENT" && x.comp.exp_poly ? `<polygon class="gt" points="${poly(x.comp.exp_poly)}"/>` : "";
+    const xs = pl.map((q) => q[0]), ys = pl.map((q) => q[1]);
+    let ar = 0; for (let k = 0; k < pl.length; k++) { const a = pl[k], b = pl[(k + 1) % pl.length]; ar += a[0] * b[1] - b[0] * a[1]; }
+    const big = Math.abs(ar) / 2 > 0.04 * p.w * p.h;
+    return `${gt}<polygon class="prt${big ? " big" : ""}${x.id === st.sel ? " sel" : ""}" data-id="${x.id}" tabindex="0" points="${poly(pl)}" style="fill:${COL[x.v.status]};stroke:${COL[x.v.status]}"><title>#${x.id} ${esc(x.name)}: ${LABEL[x.v.status]}</title></polygon><text class="tag" x="${Math.min(...xs)}" y="${Math.min(...ys) - 6}" style="fill:${COL[x.v.status]}">${x.id}</text>`;
+  }).join("");
+  const img = $("ph").querySelector("img");
+  if (!img || img.dataset.i != st.i) $("ph").innerHTML = `<img alt="Photograph ${esc(p.photo)}" src="${p.image}" data-i="${st.i}"><svg viewBox="0 0 ${p.w} ${p.h}" id="ov"></svg>`;
+  $("ov").innerHTML = shapes;
+  $("tt").textContent = `Components (${c.inspectable} inspectable)`;
+  $("tbl").innerHTML = `<thead><tr><th class="n">ID</th><th>Component</th><th>Status</th><th>Why</th><th class="n">Score</th><th>Truth</th><th class="n">Δ pos (px)</th><th class="n">Δ size (%)</th><th>Geometry</th></tr></thead><tbody>` +
+    r.rows.slice().sort((a, b) => ({ ABSENT: 0, UNCERTAIN: 1, PRESENT: 2 }[a.v.status] - { ABSENT: 0, UNCERTAIN: 1, PRESENT: 2 }[b.v.status]) || a.id - b.id).map((x) => {
+      const wrong = (x.comp.gt === "ABSENT") !== (x.v.status === "ABSENT") && !(x.comp.gt === "ABSENT" && x.v.status === "UNCERTAIN");
+      return `<tr data-id="${x.id}" class="${x.id === st.sel ? "sel" : ""}"><td class="n">${x.id}</td><td>${esc(x.name)}</td><td>${chip(x.v.status)}</td><td>${esc(x.v.reason.replace(/_/g, " ").toLowerCase())}</td><td class="n">${f(x.v.score)}</td><td class="${wrong ? "miss" : ""}">${x.comp.gt === "ABSENT" ? "missing" : "present"}${wrong ? " ✕" : ""}</td><td class="n">${f(x.g.pos, 1)}</td><td class="n">${f(x.g.dd, 1)}</td><td>${GEO[x.g.status]}</td></tr>`;
+    }).join("") + "</tbody>";
+  detail(r.rows.find((x) => x.id === st.sel), vc, tc);
+  $("foot").textContent = `InspectAI ${D.version} · ${D.photos.length} photographs · detection by the Python engine at ${Math.round(p.reg.work_scale * 100)} % resolution (${p.seconds} s for this photo) · units: registered pixels and percent.`;
+}
+
+function detail(x, vc, tc) {
+  if (!x) { $("det").innerHTML = "<p>No inspectable component.</p>"; return; }
+  const cb = x.v.contrib || {}, lim = cb.limiting_stage, ev = x.comp.ev || {};
+  const stages = Object.keys(STAGE).filter((k) => k in cb).map((k) => `<div class="stage${k === lim ? " lim" : ""}"><span>${STAGE[k]}</span><div class="tr"><b style="width:${cb[k] * 100}%"></b><u style="left:${vc.present_threshold * 100}%"></u></div><em>${f(cb[k])}</em></div>`).join("");
+  $("det").innerHTML = `<h3>#${x.id} ${esc(x.name)}</h3><p class="muted">${esc(x.comp.family)}</p>
+    <p style="margin:10px 0">${chip(x.v.status)} <span class="muted">${esc(E.REASONS[x.v.reason])}</span></p>
+    ${stages ? `<p class="muted" style="margin:14px 0 4px">Stage scores (0–1). The weakest sets the score; the line marks the present threshold.</p>${stages}` : ""}
+    <dl class="kv"><dt>Evidence score</dt><dd>${f(x.v.score)}</dd><dt>Confidence</dt><dd>${f(x.v.conf)}</dd>
+    <dt>Edge support</dt><dd>${f(ev.edge_support, 3)}${ev.peer_edge_support != null ? ` (peers ${f(ev.peer_edge_support, 3)})` : ""}</dd>
+    <dt>Contour completeness</dt><dd>${f(ev.geometry, 3)}${ev.peer_geometry != null ? ` (peers ${f(ev.peer_geometry, 3)})` : ""}</dd>
+    <dt>Measured size</dt><dd>${f(ev.measured_scale, 3)} × CAD</dd>
+    <dt>Position deviation</dt><dd>${f(x.g.pos, 1)} px (tol ${tc.position_tol_px})</dd><dt>Size deviation</dt><dd>${f(x.g.dd, 1)} % (tol ${tc.dimension_tol_pct})</dd>
+    <dt>Ground truth</dt><dd>${x.comp.gt === "ABSENT" ? "missing" : "present"}</dd></dl>`;
+}
+
+function bars(el, rows) {
+  $(el).innerHTML = rows.map(([lab, n, a, b, c]) => `<div class="r"><span>${esc(lab)}</span><div class="stk" title="${a} / ${b} / ${c} of ${n}"><i style="width:${a / n * 100}%;background:var(--ok)"></i><i style="width:${b / n * 100}%;background:var(--rev)"></i><i style="width:${c / n * 100}%;background:var(--bad)"></i></div><span class="n" style="text-align:right">${n}</span></div>`).join("");
+}
+function results() {
+  const R = D.summary.real, keys = [["n_components", "Parts"], ["n_gt_absent", "Missing"], ["tp", "Reported missing"], ["missing_flagged_recall", "Missing caught (incl. review)"], ["missing_passed_as_present", "Missing passed as present"], ["fp", "False alarms"], ["exact_accuracy", "Exact accuracy"]];
+  $("realt").innerHTML = `<thead><tr><th>Group</th>${keys.map((k) => `<th class="n">${k[1]}</th>`).join("")}</tr></thead><tbody>` + Object.entries(R).map(([g, m]) => `<tr><td>${esc(g.replace("real_held_out_", "").replace("all", "All real photos"))}</td>${keys.map((k) => { const v = m[k[0]]; return `<td class="n">${v === null || v === undefined ? "—" : /recall|accuracy/.test(k[0]) ? (v * 100).toFixed(0) + " %" : esc(v)}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+  const sd = D.summary.tracks.synthetic_defects.by_condition, sr = D.summary.tracks.stress.by_condition;
+  const NAME = { missing_single: "Missing, single", missing_multiple: "Missing, several", opening_clearance: "Empty hole", opening_boss: "Hole in a boss", opening_large: "Large opening", wrong_size_small: "Part 0.80× size", wrong_size_large: "Part 1.25× size", defaced: "Defaced head" };
+  bars("defb", Object.keys(NAME).filter((k) => sd[k]).map((k) => { const m = Object.entries(sd[k]).find(([cls]) => !["PRESENT", "SHIFTED", "OCCLUDED"].includes(cls))[1]; return [NAME[k], m.n, m.pred_absent, m.pred_review, m.pred_present]; }));
+  bars("strb", Object.entries(sr).map(([k, m]) => [k.replace(/_/g, " "), m.PRESENT.n, m.PRESENT.pred_present, m.PRESENT.pred_review, m.PRESENT.pred_absent]).sort((a, b) => a[2] / a[1] - b[2] / b[1]));
+  const t = D.tests;
+  $("tests").textContent = t ? `${t.total} tests: ${t.passed} passed, ${t.failed} failed, ${t.xfailed} expected failures, ${t.errors} errors (JUnit report of ${t.when}). The failing tests are acceptance tests for “an empty hole must never be reported present”, kept failing on purpose until a real fix exists.` : "No test report was available when this page was built.";
+  $("par").textContent = D.parity || "the build's settings grid";
+}
+
+function route() {
+  const v = ["inspect", "results", "how"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "inspect";
+  document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
+}
+
+$("f").addEventListener("input", (e) => {
+  const id = e.target.id;
+  if (id === "photo") { st.i = +e.target.value; st.sel = null; }
+  else if (id === "pt") st.pt = +e.target.value; else if (id === "at") st.at = +e.target.value;
+  else if (id === "tp" && e.target.value !== "") st.tp = Math.max(1, +e.target.value);
+  else if (id === "td" && e.target.value !== "") st.td = Math.max(0.5, +e.target.value);
+  else if (id === "gtc") st.gt = e.target.checked;
+  render();
+});
+$("f").addEventListener("submit", (e) => e.preventDefault());
+$("reset").addEventListener("click", () => { Object.assign(st, { pt: V0.present_threshold, at: V0.absent_threshold, tp: T0.position_tol_px, td: T0.dimension_tol_pct }); sync(); render(); });
+const pickPart = (e) => { const t = e.target.closest("[data-id]"); if (t) { st.sel = +t.dataset.id; render(); } };
+$("ph").addEventListener("click", pickPart); $("tbl").addEventListener("click", pickPart);
+$("ph").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickPart(e); } });
+window.addEventListener("hashchange", route);
+sync(); render(); results(); route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+InspectAI - Inspection Summary
+========================================
+Timestamp (UTC):   2026-12-06T11:40:40+00:00
+Test case:         TestCase1
+Real image:        BG_00_TestImage3.png
+CAD / mask / JSON: FG_00.png / Mask_00_00.bmp / 0000.json
+
+OVERALL STATUS:    REVIEW REQUIRED
+Completion:        92.9% of inspectable components verified present
+
+Registration:      RELIABLE via chamfer_edge_model (edge alignment 0.740, reliability 1.00)
+
+Components in JSON:            32
+Inspectable in this view:      14
+  PRESENT:                     13
+  ABSENT:                      0
+  UNCERTAIN:                   1
+Not inspectable (occluded):    15
+CAD-data issues (no pixels):   3
+Geometric warnings:            6
+
+Missing components:
+  none
+
+Requires manual review:
+  - [16] M8_nuts_3: no match at CAD size, but a clear outline at a different size (possible wrong-size part)
+
+Family counts (expected visible / detected / missing / uncertain):
+  side_cover                          0 /  0 /  0 /  0   (JSON total 1)
+  box                                 1 /  1 /  0 /  0   (JSON total 1)
+  slanted_plate                       0 /  0 /  0 /  0   (JSON total 1)
+  small_washer                        0 /  0 /  0 /  0   (JSON total 2)
+  large_washer                        5 /  5 /  0 /  0   (JSON total 5)
+  m10_nuts                            0 /  0 /  0 /  0   (JSON total 5)
+  m8_nuts                             1 /  0 /  0 /  1   (JSON total 6)
+  hex_nut_style_1_gradeab_iso_7       7 /  7 /  0 /  0   (JSON total 11)
+
+Timings (s): cad_extraction=1.532, cad_preprocessing=0.853, real_preprocessing=0.973, registration=5.159, detection=19.537, verification_geometry=0.0, total=25.669
+
+Units: registered image pixels (uncalibrated). No millimetre claims are made.

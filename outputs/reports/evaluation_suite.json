@@ -1,0 +1,2126 @@
+{
+  "tracks": {
+    "synthetic_defects": {
+      "n_images": 77,
+      "n_parts": 882,
+      "overall": {
+        "PRESENT": {
+          "n": 747,
+          "pred_present": 694,
+          "pred_absent": 1,
+          "pred_review": 52,
+          "false_absent": 1,
+          "present_rate": 0.929
+        },
+        "SHIFTED": {
+          "n": 14,
+          "pred_present": 14,
+          "pred_absent": 0,
+          "pred_review": 0,
+          "false_absent": 0,
+          "present_rate": 1.0
+        },
+        "ABSENT": {
+          "n": 88,
+          "pred_present": 17,
+          "pred_absent": 30,
+          "pred_review": 41,
+          "passed_as_present": 17,
+          "caught_rate": 0.8068,
+          "absent_rate": 0.3409
+        },
+        "WRONG_SIZE": {
+          "n": 22,
+          "pred_present": 16,
+          "pred_absent": 1,
+          "pred_review": 5,
+          "passed_as_present": 16,
+          "caught_rate": 0.2727
+        },
+        "DEFACED": {
+          "n": 11,
+          "pred_present": 11,
+          "pred_absent": 0,
+          "pred_review": 0,
+          "passed_as_present": 11,
+          "caught_rate": 0.0
+        }
+      },
+      "by_test_case": {
+        "TestCase1": {
+          "PRESENT": {
+            "n": 663,
+            "pred_present": 611,
+            "pred_absent": 1,
+            "pred_review": 51,
+            "false_absent": 1,
+            "present_rate": 0.9216
+          },
+          "SHIFTED": {
+            "n": 12,
+            "pred_present": 12,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "false_absent": 0,
+            "present_rate": 1.0
+          },
+          "ABSENT": {
+            "n": 78,
+            "pred_present": 11,
+            "pred_absent": 26,
+            "pred_review": 41,
+            "passed_as_present": 11,
+            "caught_rate": 0.859,
+            "absent_rate": 0.3333
+          },
+          "WRONG_SIZE": {
+            "n": 18,
+            "pred_present": 12,
+            "pred_absent": 1,
+            "pred_review": 5,
+            "passed_as_present": 12,
+            "caught_rate": 0.3333
+          },
+          "DEFACED": {
+            "n": 9,
+            "pred_present": 9,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "passed_as_present": 9,
+            "caught_rate": 0.0
+          }
+        },
+        "TestCase2": {
+          "PRESENT": {
+            "n": 84,
+            "pred_present": 83,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9881
+          },
+          "SHIFTED": {
+            "n": 2,
+            "pred_present": 2,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "false_absent": 0,
+            "present_rate": 1.0
+          },
+          "ABSENT": {
+            "n": 10,
+            "pred_present": 6,
+            "pred_absent": 4,
+            "pred_review": 0,
+            "passed_as_present": 6,
+            "caught_rate": 0.4,
+            "absent_rate": 0.4
+          },
+          "WRONG_SIZE": {
+            "n": 4,
+            "pred_present": 4,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "passed_as_present": 4,
+            "caught_rate": 0.0
+          },
+          "DEFACED": {
+            "n": 2,
+            "pred_present": 2,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "passed_as_present": 2,
+            "caught_rate": 0.0
+          }
+        }
+      },
+      "by_condition": {
+        "defaced": {
+          "PRESENT": {
+            "n": 118,
+            "pred_present": 113,
+            "pred_absent": 0,
+            "pred_review": 5,
+            "false_absent": 0,
+            "present_rate": 0.9576
+          },
+          "DEFACED": {
+            "n": 11,
+            "pred_present": 11,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "passed_as_present": 11,
+            "caught_rate": 0.0
+          }
+        },
+        "missing_multiple": {
+          "PRESENT": {
+            "n": 58,
+            "pred_present": 48,
+            "pred_absent": 0,
+            "pred_review": 10,
+            "false_absent": 0,
+            "present_rate": 0.8276
+          },
+          "ABSENT": {
+            "n": 26,
+            "pred_present": 0,
+            "pred_absent": 2,
+            "pred_review": 24,
+            "passed_as_present": 0,
+            "caught_rate": 1.0,
+            "absent_rate": 0.0769
+          }
+        },
+        "missing_single": {
+          "PRESENT": {
+            "n": 109,
+            "pred_present": 100,
+            "pred_absent": 0,
+            "pred_review": 9,
+            "false_absent": 0,
+            "present_rate": 0.9174
+          },
+          "ABSENT": {
+            "n": 20,
+            "pred_present": 0,
+            "pred_absent": 12,
+            "pred_review": 8,
+            "passed_as_present": 0,
+            "caught_rate": 1.0,
+            "absent_rate": 0.6
+          }
+        },
+        "opening_boss": {
+          "PRESENT": {
+            "n": 76,
+            "pred_present": 71,
+            "pred_absent": 0,
+            "pred_review": 5,
+            "false_absent": 0,
+            "present_rate": 0.9342
+          },
+          "ABSENT": {
+            "n": 14,
+            "pred_present": 6,
+            "pred_absent": 5,
+            "pred_review": 3,
+            "passed_as_present": 6,
+            "caught_rate": 0.5714,
+            "absent_rate": 0.3571
+          }
+        },
+        "opening_clearance": {
+          "PRESENT": {
+            "n": 76,
+            "pred_present": 71,
+            "pred_absent": 0,
+            "pred_review": 5,
+            "false_absent": 0,
+            "present_rate": 0.9342
+          },
+          "ABSENT": {
+            "n": 14,
+            "pred_present": 4,
+            "pred_absent": 5,
+            "pred_review": 5,
+            "passed_as_present": 4,
+            "caught_rate": 0.7143,
+            "absent_rate": 0.3571
+          }
+        },
+        "opening_large": {
+          "PRESENT": {
+            "n": 76,
+            "pred_present": 73,
+            "pred_absent": 0,
+            "pred_review": 3,
+            "false_absent": 0,
+            "present_rate": 0.9605
+          },
+          "ABSENT": {
+            "n": 14,
+            "pred_present": 7,
+            "pred_absent": 6,
+            "pred_review": 1,
+            "passed_as_present": 7,
+            "caught_rate": 0.5,
+            "absent_rate": 0.4286
+          }
+        },
+        "shifted_part": {
+          "PRESENT": {
+            "n": 76,
+            "pred_present": 73,
+            "pred_absent": 0,
+            "pred_review": 3,
+            "false_absent": 0,
+            "present_rate": 0.9605
+          },
+          "SHIFTED": {
+            "n": 14,
+            "pred_present": 14,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "false_absent": 0,
+            "present_rate": 1.0
+          }
+        },
+        "wrong_size_large": {
+          "PRESENT": {
+            "n": 82,
+            "pred_present": 76,
+            "pred_absent": 1,
+            "pred_review": 5,
+            "false_absent": 1,
+            "present_rate": 0.9268
+          },
+          "WRONG_SIZE": {
+            "n": 8,
+            "pred_present": 7,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "passed_as_present": 7,
+            "caught_rate": 0.125
+          }
+        },
+        "wrong_size_small": {
+          "PRESENT": {
+            "n": 76,
+            "pred_present": 69,
+            "pred_absent": 0,
+            "pred_review": 7,
+            "false_absent": 0,
+            "present_rate": 0.9079
+          },
+          "WRONG_SIZE": {
+            "n": 14,
+            "pred_present": 9,
+            "pred_absent": 1,
+            "pred_review": 4,
+            "passed_as_present": 9,
+            "caught_rate": 0.3571
+          }
+        }
+      },
+      "registration": {
+        "DEGRADED": 13,
+        "RELIABLE": 64
+      },
+      "aqi_grades": {
+        "ACCEPT WITH DEVIATIONS": 1,
+        "REJECT": 33,
+        "REVIEW": 43
+      },
+      "defective_images_accepted": 1,
+      "defective_images": 69
+    },
+    "stress": {
+      "n_images": 52,
+      "n_parts": 585,
+      "overall": {
+        "PRESENT": {
+          "n": 576,
+          "pred_present": 464,
+          "pred_absent": 17,
+          "pred_review": 95,
+          "false_absent": 17,
+          "present_rate": 0.8056
+        },
+        "OCCLUDED": {
+          "n": 9,
+          "pred_present": 4,
+          "pred_absent": 3,
+          "pred_review": 2,
+          "false_absent": 3,
+          "present_rate": 0.4444
+        }
+      },
+      "by_test_case": {
+        "TestCase1": {
+          "PRESENT": {
+            "n": 499,
+            "pred_present": 392,
+            "pred_absent": 15,
+            "pred_review": 92,
+            "false_absent": 15,
+            "present_rate": 0.7856
+          },
+          "OCCLUDED": {
+            "n": 8,
+            "pred_present": 3,
+            "pred_absent": 3,
+            "pred_review": 2,
+            "false_absent": 3,
+            "present_rate": 0.375
+          }
+        },
+        "TestCase2": {
+          "PRESENT": {
+            "n": 77,
+            "pred_present": 72,
+            "pred_absent": 2,
+            "pred_review": 3,
+            "false_absent": 2,
+            "present_rate": 0.9351
+          },
+          "OCCLUDED": {
+            "n": 1,
+            "pred_present": 1,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "false_absent": 0,
+            "present_rate": 1.0
+          }
+        }
+      },
+      "by_condition": {
+        "assembly_shift": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 44,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9778
+          }
+        },
+        "background_swap": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 22,
+            "pred_absent": 0,
+            "pred_review": 23,
+            "false_absent": 0,
+            "present_rate": 0.4889
+          }
+        },
+        "blur_gaussian": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 17,
+            "pred_absent": 5,
+            "pred_review": 23,
+            "false_absent": 5,
+            "present_rate": 0.3778
+          }
+        },
+        "blur_motion": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 11,
+            "pred_absent": 6,
+            "pred_review": 28,
+            "false_absent": 6,
+            "present_rate": 0.2444
+          }
+        },
+        "camera_roll_zoom": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 44,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9778
+          }
+        },
+        "colour_cast": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 44,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9778
+          }
+        },
+        "lighting_bright": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 44,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9778
+          }
+        },
+        "lighting_dark": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 33,
+            "pred_absent": 4,
+            "pred_review": 8,
+            "false_absent": 4,
+            "present_rate": 0.7333
+          }
+        },
+        "lighting_uneven": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 43,
+            "pred_absent": 1,
+            "pred_review": 1,
+            "false_absent": 1,
+            "present_rate": 0.9556
+          }
+        },
+        "noise_jpeg": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 45,
+            "pred_absent": 0,
+            "pred_review": 0,
+            "false_absent": 0,
+            "present_rate": 1.0
+          }
+        },
+        "occlusion_partial": {
+          "PRESENT": {
+            "n": 36,
+            "pred_present": 35,
+            "pred_absent": 0,
+            "pred_review": 1,
+            "false_absent": 0,
+            "present_rate": 0.9722
+          },
+          "OCCLUDED": {
+            "n": 9,
+            "pred_present": 4,
+            "pred_absent": 3,
+            "pred_review": 2,
+            "false_absent": 3,
+            "present_rate": 0.4444
+          }
+        },
+        "viewpoint_down": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 42,
+            "pred_absent": 0,
+            "pred_review": 3,
+            "false_absent": 0,
+            "present_rate": 0.9333
+          }
+        },
+        "viewpoint_left": {
+          "PRESENT": {
+            "n": 45,
+            "pred_present": 40,
+            "pred_absent": 1,
+            "pred_review": 4,
+            "false_absent": 1,
+            "present_rate": 0.8889
+          }
+        }
+      },
+      "registration": {
+        "DEGRADED": 11,
+        "RELIABLE": 41
+      },
+      "aqi_grades": {
+        "ACCEPT WITH DEVIATIONS": 5,
+        "REJECT": 18,
+        "REVIEW": 29
+      },
+      "defective_images_accepted": 0,
+      "defective_images": 0
+    }
+  },
+  "failures": [],
+  "plan": {
+    "stress_conditions": [
+      "lighting_dark",
+      "lighting_bright",
+      "lighting_uneven",
+      "colour_cast",
+      "blur_gaussian",
+      "blur_motion",
+      "noise_jpeg",
+      "viewpoint_left",
+      "viewpoint_down",
+      "camera_roll_zoom",
+      "assembly_shift",
+      "background_swap",
+      "occlusion_partial"
+    ],
+    "defects": {
+      "missing_single": 3,
+      "missing_multiple": 2,
+      "opening_clearance": 2,
+      "opening_boss": 2,
+      "opening_large": 2,
+      "wrong_size_small": 2,
+      "wrong_size_large": 2,
+      "defaced": 3,
+      "shifted_part": 2
+    },
+    "bases": [
+      "TestCase1/BG_00_TestImage.png",
+      "TestCase1/BG_00_TestImage2.png",
+      "TestCase1/BG_00_TestImage3.png",
+      "TestCase2/BG_00.png"
+    ]
+  },
+  "images": [
+    {
+      "name": "BG_00_TestImage2__assembly_shift",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 39.5,
+      "track": "stress",
+      "condition": "assembly_shift",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__background_swap",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 23.8,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 39.7,
+      "track": "stress",
+      "condition": "background_swap",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__blur_gaussian",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 17.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 36.6,
+      "track": "stress",
+      "condition": "blur_gaussian",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__blur_motion",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 12.9,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.1,
+      "track": "stress",
+      "condition": "blur_motion",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__camera_roll_zoom",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 62.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.6,
+      "track": "stress",
+      "condition": "camera_roll_zoom",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__colour_cast",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 69.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.2,
+      "track": "stress",
+      "condition": "colour_cast",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__defaced_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 64.1,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 38.2,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__defaced_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 36.7,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__defaced_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 74.8,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 37.4,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__lighting_bright",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 41.9,
+      "track": "stress",
+      "condition": "lighting_bright",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__lighting_dark",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 43.4,
+      "track": "stress",
+      "condition": "lighting_dark",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__lighting_uneven",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 42.1,
+      "track": "stress",
+      "condition": "lighting_uneven",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__missing_multiple_stack6-26-7-25",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 29.6,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 55.0,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__missing_multiple_stack8-22-9-23",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 22.9,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 49.0,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__missing_single_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.9,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__missing_single_stack7-25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.3,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__missing_single_stack8-22",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 43.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 41.0,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__noise_jpeg",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 80.4,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": false,
+      "time_s": 40.6,
+      "track": "stress",
+      "condition": "noise_jpeg",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__occlusion_partial",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 38.6,
+      "track": "stress",
+      "condition": "occlusion_partial",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_boss_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.4,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_boss_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 40.9,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_clearance_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 40.5,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_clearance_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.0,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_large_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 37.7,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__opening_large_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 40.3,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__shifted_part_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 41.2,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__shifted_part_stack7-25",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 68.9,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 43.3,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__viewpoint_down",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 60.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 37.9,
+      "track": "stress",
+      "condition": "viewpoint_down",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__viewpoint_left",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 37.1,
+      "track": "stress",
+      "condition": "viewpoint_left",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__wrong_size_large_stack16",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 38.6,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__wrong_size_large_stack32",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 74.0,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 41.0,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__wrong_size_small_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 50.6,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 42.6,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage2__wrong_size_small_stack7-25",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 58.8,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 42.0,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__assembly_shift",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 69.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 35.4,
+      "track": "stress",
+      "condition": "assembly_shift",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__background_swap",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 28.9,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.1,
+      "track": "stress",
+      "condition": "background_swap",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__blur_gaussian",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 34.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 38.3,
+      "track": "stress",
+      "condition": "blur_gaussian",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__blur_motion",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 15.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 38.1,
+      "track": "stress",
+      "condition": "blur_motion",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__camera_roll_zoom",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 75.3,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": false,
+      "time_s": 37.9,
+      "track": "stress",
+      "condition": "camera_roll_zoom",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__colour_cast",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 79.4,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": false,
+      "time_s": 37.6,
+      "track": "stress",
+      "condition": "colour_cast",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__defaced_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 76.8,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": true,
+      "time_s": 38.2,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__defaced_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 73.0,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 36.6,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__defaced_stack9-23_target23",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 68.8,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 38.4,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__lighting_bright",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 83.6,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": false,
+      "time_s": 37.3,
+      "track": "stress",
+      "condition": "lighting_bright",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__lighting_dark",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 37.3,
+      "track": "stress",
+      "condition": "lighting_dark",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__lighting_uneven",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 37.0,
+      "track": "stress",
+      "condition": "lighting_uneven",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__missing_multiple_stack6-26-8-22",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 31.5,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 51.9,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__missing_multiple_stack9-23-10-24",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 29.1,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 52.0,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__missing_single_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.8,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__missing_single_stack8-22",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.1,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__missing_single_stack9-23",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.8,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__noise_jpeg",
+      "registration": "RELIABLE",
+      "overall_status": "PASS WITH GEOMETRIC WARNINGS",
+      "aqi": 82.1,
+      "aqi_grade": "ACCEPT WITH DEVIATIONS",
+      "defective": false,
+      "time_s": 37.8,
+      "track": "stress",
+      "condition": "noise_jpeg",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__occlusion_partial",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 38.9,
+      "track": "stress",
+      "condition": "occlusion_partial",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_boss_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.9,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_boss_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.9,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_clearance_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 37.9,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_clearance_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 37.8,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_large_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 38.5,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__opening_large_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 38.1,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__shifted_part_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.1,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__shifted_part_stack8-22",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 74.8,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 39.3,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__viewpoint_down",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 69.1,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 37.2,
+      "track": "stress",
+      "condition": "viewpoint_down",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__viewpoint_left",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 29.1,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 37.2,
+      "track": "stress",
+      "condition": "viewpoint_left",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__wrong_size_large_stack16",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 38.1,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__wrong_size_large_stack32",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 74.7,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 40.2,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__wrong_size_small_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 50.5,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 41.5,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage3__wrong_size_small_stack8-22",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 75.0,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 40.2,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__assembly_shift",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 42.4,
+      "track": "stress",
+      "condition": "assembly_shift",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__background_swap",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 25.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 45.8,
+      "track": "stress",
+      "condition": "background_swap",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__blur_gaussian",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 19.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 40.2,
+      "track": "stress",
+      "condition": "blur_gaussian",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__blur_motion",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 8.7,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 38.9,
+      "track": "stress",
+      "condition": "blur_motion",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__camera_roll_zoom",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 43.6,
+      "track": "stress",
+      "condition": "camera_roll_zoom",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__colour_cast",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 54.1,
+      "track": "stress",
+      "condition": "colour_cast",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__defaced_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 38.2,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__defaced_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.4,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__defaced_stack8-22_target22",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 39.0,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__lighting_bright",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 57.8,
+      "track": "stress",
+      "condition": "lighting_bright",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__lighting_dark",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 54.7,
+      "track": "stress",
+      "condition": "lighting_dark",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__lighting_uneven",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 55.3,
+      "track": "stress",
+      "condition": "lighting_uneven",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__missing_multiple_stack6-26-7-25",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 21.5,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 59.7,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__missing_multiple_stack8-22-9-23",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 20.3,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 53.1,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__missing_single_stack6-26",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 43.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 42.2,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__missing_single_stack7-25",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 42.8,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 42.0,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__missing_single_stack8-22",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 38.9,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 41.9,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__noise_jpeg",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 44.3,
+      "track": "stress",
+      "condition": "noise_jpeg",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__occlusion_partial",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 53.6,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 40.5,
+      "track": "stress",
+      "condition": "occlusion_partial",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_boss_stack6-26_target26",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 46.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 40.7,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_boss_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 42.9,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_clearance_stack6-26_target26",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 47.3,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 44.5,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_clearance_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 43.9,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_large_stack6-26_target26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 42.5,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__opening_large_stack7-25_target25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 41.7,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__shifted_part_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 41.8,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__shifted_part_stack7-25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 44.6,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__viewpoint_down",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 41.3,
+      "track": "stress",
+      "condition": "viewpoint_down",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__viewpoint_left",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 24.9,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 40.0,
+      "track": "stress",
+      "condition": "viewpoint_left",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__wrong_size_large_stack16",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 44.5,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 42.0,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__wrong_size_large_stack32",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 42.7,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__wrong_size_small_stack6-26",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 43.9,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00_TestImage__wrong_size_small_stack7-25",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 45.2,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase1"
+    },
+    {
+      "name": "BG_00__assembly_shift",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 19.3,
+      "track": "stress",
+      "condition": "assembly_shift",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__background_swap",
+      "registration": "DEGRADED",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 28.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 20.4,
+      "track": "stress",
+      "condition": "background_swap",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__blur_gaussian",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 14.4,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 18.2,
+      "track": "stress",
+      "condition": "blur_gaussian",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__blur_motion",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": false,
+      "time_s": 18.6,
+      "track": "stress",
+      "condition": "blur_motion",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__camera_roll_zoom",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 51.6,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 19.1,
+      "track": "stress",
+      "condition": "camera_roll_zoom",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__colour_cast",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 57.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 17.5,
+      "track": "stress",
+      "condition": "colour_cast",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__defaced_stack28_target28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 54.7,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 18.7,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__defaced_stack29_target29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 57.4,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 19.4,
+      "track": "synthetic_defects",
+      "condition": "defaced",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__lighting_bright",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 52.0,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 21.2,
+      "track": "stress",
+      "condition": "lighting_bright",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__lighting_dark",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 57.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 20.9,
+      "track": "stress",
+      "condition": "lighting_dark",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__lighting_uneven",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 54.7,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 19.6,
+      "track": "stress",
+      "condition": "lighting_uneven",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__missing_multiple_stack28-29",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 33.8,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 22.1,
+      "track": "synthetic_defects",
+      "condition": "missing_multiple",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__missing_single_stack28",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 38.3,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 18.5,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__missing_single_stack29",
+      "registration": "RELIABLE",
+      "overall_status": "FAIL - MISSING COMPONENTS",
+      "aqi": 40.0,
+      "aqi_grade": "REJECT",
+      "defective": true,
+      "time_s": 17.8,
+      "track": "synthetic_defects",
+      "condition": "missing_single",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__noise_jpeg",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 60.2,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 23.2,
+      "track": "stress",
+      "condition": "noise_jpeg",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__occlusion_partial",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 71.1,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 19.6,
+      "track": "stress",
+      "condition": "occlusion_partial",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_boss_stack28_target28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 32.8,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 17.9,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_boss_stack29_target29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 18.8,
+      "track": "synthetic_defects",
+      "condition": "opening_boss",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_clearance_stack28_target28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 19.2,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_clearance_stack29_target29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 17.9,
+      "track": "synthetic_defects",
+      "condition": "opening_clearance",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_large_stack28_target28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 51.6,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 19.0,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__opening_large_stack29_target29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 60.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 18.1,
+      "track": "synthetic_defects",
+      "condition": "opening_large",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__shifted_part_stack28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 57.4,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 18.9,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__shifted_part_stack29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 46.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 16.4,
+      "track": "synthetic_defects",
+      "condition": "shifted_part",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__viewpoint_down",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 46.9,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 20.1,
+      "track": "stress",
+      "condition": "viewpoint_down",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__viewpoint_left",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 65.5,
+      "aqi_grade": "REVIEW",
+      "defective": false,
+      "time_s": 18.4,
+      "track": "stress",
+      "condition": "viewpoint_left",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__wrong_size_large_stack28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 20.3,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__wrong_size_large_stack29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 49.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 20.3,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_large",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__wrong_size_small_stack28",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 51.6,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 19.5,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase2"
+    },
+    {
+      "name": "BG_00__wrong_size_small_stack29",
+      "registration": "RELIABLE",
+      "overall_status": "REVIEW REQUIRED",
+      "aqi": 42.2,
+      "aqi_grade": "REVIEW",
+      "defective": true,
+      "time_s": 20.4,
+      "track": "synthetic_defects",
+      "condition": "wrong_size_small",
+      "test_case": "TestCase2"
+    }
+  ],
+  "wall_time_s": 1183.2,
+  "restricted": null,
+  "notes": [
+    "Tracks are reported separately and never pooled with each other or with the calibration or real held-out tracks (evaluation.json).",
+    "Bases are the real held-out photographs only; the calibration photograph is never used.",
+    "Labels are known by construction. Synthetic edits approximate real defects and conditions; they are not equivalent to independently photographed defective assemblies.",
+    "TestCase1 held-out photos are edited copies of the calibration exposure; TestCase2 is the only independent assembly. See by_test_case.",
+    "Defect classes (ABSENT, WRONG_SIZE, DEFACED) should never be PRESENT (passed_as_present); PRESENT / SHIFTED / OCCLUDED parts should never be ABSENT (false_absent). REVIEW is a safe outcome for defects and an unnecessary manual check for good parts.",
+    "opening_large (a flat round opening at 0.90 x the head) is a known undetectable class: no calibrated cue separates it from a present head on these photos. It is evaluated to show that limit, not hidden.",
+    "Not covered: real camera re-positioning (viewpoints are planar warps of one photo), real lighting changes (pixel-level transforms), physically damaged parts (only surface defacement)."
+  ]
+}

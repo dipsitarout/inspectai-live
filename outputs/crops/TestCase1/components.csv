@@ -1,0 +1,33 @@
+stencil,name,family,kind,visibility,area_px,clean_area_px,n_regions,n_solid_regions,dominant_area_px,bbox,centroid,aspect_ratio,circularity,solidity,extent,notes
+1,side_cover,side_cover,panel,FRINGE_ONLY,4333,354,925,4,181,"[1254, 192, 1821, 1929]","[2127.74, 1022.57]",0.944,0.0,,0.0012,"Only boundary/anti-aliasing fragments visible (925 regions, largest 181 px): occluded in this CAD view; 4 disconnected solid regions"
+2,box,box,panel,VISIBLE,2672169,2672169,1,1,2672169,"[1254, 193, 1821, 1928]","[2131.06, 1139.18]",0.9445,0.8108,0.999,0.7611,
+3,slanted_plate,slanted_plate,panel,FRINGE_ONLY,358,0,262,0,12,"[1404, 918, 1379, 1139]","[1845.17, 1498.15]",1.2107,,,0.0002,"Only boundary/anti-aliasing fragments visible (262 regions, largest 12 px): occluded in this CAD view"
+4,small_washer_2,small_washer,washer,FRINGE_ONLY,700,0,404,0,23,"[1405, 878, 1531, 1180]","[1958.84, 1335.37]",1.2975,,,0.0004,"Only boundary/anti-aliasing fragments visible (404 regions, largest 23 px): occluded in this CAD view"
+5,small_washer_1,small_washer,washer,FRINGE_ONLY,531,0,291,0,28,"[1517, 633, 1266, 1424]","[2270.07, 1603.72]",0.889,,,0.0003,"Only boundary/anti-aliasing fragments visible (291 regions, largest 28 px): occluded in this CAD view"
+6,large_washer_5,large_washer,washer,VISIBLE,14443,13905,334,1,13905,"[1517, 1897, 234, 159]","[1634.06, 1958.55]",1.4717,0.2202,0.4457,0.3737,
+7,large_washer_4,large_washer,washer,VISIBLE,25535,25289,166,1,25289,"[1405, 919, 284, 257]","[1549.96, 1019.49]",1.1051,0.1242,0.4305,0.3465,
+8,large_washer_3,large_washer,washer,VISIBLE,12775,12537,153,1,12537,"[2553, 1851, 229, 174]","[2657.69, 1909.21]",1.3161,0.1854,0.408,0.3146,
+9,large_washer_2,large_washer,washer,VISIBLE,17200,17071,71,1,17071,"[2040, 1433, 251, 209]","[2158.89, 1506.6]",1.201,0.1683,0.4088,0.3254,
+10,large_washer_1,large_washer,washer,VISIBLE,23418,23418,1,1,23418,"[2658, 879, 277, 255]","[2781.73, 978.74]",1.0863,0.1329,0.4195,0.3315,
+11,M10_nuts_5,m10_nuts,hex_fastener,FRINGE_ONLY,291,0,199,0,17,"[1450, 961, 1387, 1096]","[1866.65, 1561.08]",1.2655,0.0,,0.0002,"Only boundary/anti-aliasing fragments visible (199 regions, largest 17 px): occluded in this CAD view"
+12,M10_nuts_4,m10_nuts,hex_fastener,FRINGE_ONLY,211,0,157,0,10,"[2079, 633, 674, 1409]","[2395.43, 1382.28]",0.4784,,,0.0002,"Only boundary/anti-aliasing fragments visible (157 regions, largest 10 px): occluded in this CAD view"
+13,M10_nuts_3,m10_nuts,hex_fastener,FRINGE_ONLY,199,0,130,0,27,"[1243, 890, 1674, 1098]","[2397.77, 1007.49]",1.5246,,,0.0001,"Only boundary/anti-aliasing fragments visible (130 regions, largest 27 px): occluded in this CAD view"
+14,M10_nuts_2,m10_nuts,hex_fastener,FRINGE_ONLY,72,0,52,0,4,"[1261, 888, 445, 1204]","[1505.83, 1746.39]",0.3696,,,0.0001,"Only boundary/anti-aliasing fragments visible (52 regions, largest 4 px): occluded in this CAD view"
+15,M10_nuts_1,m10_nuts,hex_fastener,FRINGE_ONLY,105,0,66,0,4,"[2589, 1883, 173, 143]","[2669.06, 1941.56]",1.2098,,,0.0042,"Only boundary/anti-aliasing fragments visible (66 regions, largest 4 px): occluded in this CAD view"
+16,M8_nuts_3,m8_nuts,hex_fastener,VISIBLE,6916,6480,225,1,6480,"[2576, 634, 72, 111]","[2614.79, 688.71]",0.6486,0.6111,0.8713,0.8108,
+17,M8_nuts_6,m8_nuts,hex_fastener,FRINGE_ONLY,267,0,156,0,7,"[2494, 659, 423, 1383]","[2712.4, 1048.86]",0.3059,0.0,,0.0005,"Only boundary/anti-aliasing fragments visible (156 regions, largest 7 px): occluded in this CAD view"
+18,M8_nuts_5,m8_nuts,hex_fastener,FRINGE_ONLY,114,0,93,0,5,"[2143, 1104, 725, 914]","[2532.51, 1760.75]",0.7932,,,0.0002,"Only boundary/anti-aliasing fragments visible (93 regions, largest 5 px): occluded in this CAD view"
+19,M8_nuts_4,m8_nuts,hex_fastener,FRINGE_ONLY,84,0,69,0,3,"[2080, 1470, 180, 158]","[2150.15, 1529.4]",1.1392,,,0.003,"Only boundary/anti-aliasing fragments visible (69 regions, largest 3 px): occluded in this CAD view"
+20,M8_nuts_1,m8_nuts,hex_fastener,FRINGE_ONLY,394,0,256,0,24,"[1244, 659, 1672, 1432]","[2109.2, 1113.37]",1.1676,0.0,,0.0002,"Only boundary/anti-aliasing fragments visible (256 regions, largest 24 px): occluded in this CAD view"
+21,M8_nuts_2,m8_nuts,hex_fastener,FRINGE_ONLY,109,0,62,0,3,"[1261, 889, 451, 1164]","[1484.53, 1591.93]",0.3875,0.0,,0.0002,"Only boundary/anti-aliasing fragments visible (62 regions, largest 3 px): occluded in this CAD view"
+22,hex nut style 1 gradeab_iso-7_BRep_1.019,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,20258,20258,1,1,20258,"[2589, 1883, 173, 159]","[2674.69, 1963.21]",1.0881,0.8285,0.9856,0.7365,
+23,hex nut style 1 gradeab_iso-7_BRep_1.020,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,24811,24811,1,1,24811,"[2080, 1471, 180, 182]","[2168.75, 1562.63]",0.989,0.8325,0.9873,0.7574,
+24,hex nut style 1 gradeab_iso-7_BRep_1.021,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,30763,30683,54,1,30683,"[2698, 931, 218, 193]","[2807.01, 1027.28]",1.1295,0.8311,0.9895,0.7293,
+25,hex nut style 1 gradeab_iso-7_BRep_1.017,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,31493,31493,1,1,31493,"[1450, 962, 191, 213]","[1544.75, 1069.28]",0.8967,0.8323,0.9885,0.7741,
+26,hex nut style 1 gradeab_iso-7_BRep_1.018,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,20102,20102,1,1,20102,"[1555, 1931, 157, 160]","[1633.18, 2011.61]",0.9812,0.8291,0.987,0.8002,
+27,hex nut style 1 gradeab_iso-7_BRep_1.003,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,3107,3107,1,1,3107,"[1244, 889, 36, 131]","[1258.65, 958.79]",0.2748,0.3943,0.9686,0.6588,
+28,hex nut style 1 gradeab_iso-7_BRep_1.004,hex_nut_style_1_gradeab_iso_7,hex_fastener,FRINGE_ONLY,18,0,10,0,4,"[2575, 659, 16, 63]","[2584.28, 684.11]",0.254,0.0,,0.0179,"Only boundary/anti-aliasing fragments visible (10 regions, largest 4 px): occluded in this CAD view"
+29,hex nut style 1 gradeab_iso-7_BRep_1.001,hex_nut_style_1_gradeab_iso_7,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+30,hex nut style 1 gradeab_iso-7_BRep_1.002,hex_nut_style_1_gradeab_iso_7,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+31,hex nut style 1 gradeab_iso-7_BRep_1.027,hex_nut_style_1_gradeab_iso_7,hex_fastener,EMPTY,0,0,0,0,0,,,,,,,No pixels in the mask for this StencilValue (unresolved CAD-data issue)
+32,hex nut style 1 gradeab_iso-7_BRep_1.028,hex_nut_style_1_gradeab_iso_7,hex_fastener,VISIBLE,5565,5565,1,1,5565,"[2494, 660, 97, 64]","[2542.43, 691.2]",1.5156,0.5117,0.9469,0.8964,

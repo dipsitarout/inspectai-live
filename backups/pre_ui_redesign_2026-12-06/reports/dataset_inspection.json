@@ -1,0 +1,2100 @@
+{
+  "dataset_root": "C:\\Viz\\InspectAI\\AI_sample_CAD",
+  "test_cases": {
+    "TestCase1": {
+      "files": {
+        "cad": {
+          "file": "FG_00.png",
+          "width": 4032,
+          "height": 3024,
+          "channels": 4,
+          "dtype": "uint8",
+          "bytes": 4756494,
+          "alpha_unique": [
+            255
+          ],
+          "alpha_note": "fully opaque"
+        },
+        "mask": {
+          "file": "Mask_00_00.bmp",
+          "width": 4032,
+          "height": 3024,
+          "channels": 3,
+          "dtype": "uint8",
+          "bytes": 48771126
+        },
+        "json": "0000.json",
+        "real": [
+          {
+            "file": "BG_00.png",
+            "width": 4032,
+            "height": 3024,
+            "channels": 4,
+            "dtype": "uint8",
+            "bytes": 6317610,
+            "alpha_unique": [
+              255
+            ],
+            "alpha_note": "fully opaque"
+          },
+          {
+            "file": "BG_00_TestImage.png",
+            "width": 4032,
+            "height": 3024,
+            "channels": 4,
+            "dtype": "uint8",
+            "bytes": 5424269,
+            "alpha_unique": [
+              255
+            ],
+            "alpha_note": "fully opaque"
+          },
+          {
+            "file": "BG_00_TestImage2.png",
+            "width": 4032,
+            "height": 3024,
+            "channels": 4,
+            "dtype": "uint8",
+            "bytes": 5512418,
+            "alpha_unique": [
+              0,
+              1,
+              2,
+              11,
+              14,
+              17,
+              21,
+              26,
+              30,
+              33
+            ],
+            "alpha_note": "has transparency"
+          },
+          {
+            "file": "BG_00_TestImage3.png",
+            "width": 4032,
+            "height": 3024,
+            "channels": 4,
+            "dtype": "uint8",
+            "bytes": 7236647,
+            "alpha_unique": [
+              255
+            ],
+            "alpha_note": "fully opaque"
+          }
+        ]
+      },
+      "json_schema": {
+        "root_key": "Mask_00_00.bmp",
+        "root_key_matches_mask_filename": true,
+        "entries": 32,
+        "fields": [
+          "NodeId",
+          "Name",
+          "StencilValue"
+        ],
+        "node_ids": [
+          0
+        ]
+      },
+      "mask_encoding": {
+        "channels_with_data": [
+          "R"
+        ],
+        "mode": "single:R",
+        "unique_values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          32
+        ],
+        "pixel_counts": {
+          "0": 9276427,
+          "1": 4333,
+          "2": 2672169,
+          "3": 358,
+          "4": 700,
+          "5": 531,
+          "6": 14443,
+          "7": 25535,
+          "8": 12775,
+          "9": 17200,
+          "10": 23418,
+          "11": 291,
+          "12": 211,
+          "13": 199,
+          "14": 72,
+          "15": 105,
+          "16": 6916,
+          "17": 267,
+          "18": 114,
+          "19": 84,
+          "20": 394,
+          "21": 109,
+          "22": 20258,
+          "23": 24811,
+          "24": 30763,
+          "25": 31493,
+          "26": 20102,
+          "27": 3107,
+          "28": 18,
+          "32": 5565
+        },
+        "stencils_in_mask_not_in_json": [],
+        "stencils_in_json_not_in_mask": [
+          29,
+          30,
+          31
+        ]
+      },
+      "components": [
+        {
+          "stencil": 1,
+          "name": "side_cover",
+          "family": "side_cover",
+          "kind": "panel",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 4333,
+          "clean_area_px": 354,
+          "n_regions": 925,
+          "n_solid_regions": 4,
+          "dominant_area_px": 181,
+          "bbox": [
+            1254,
+            192,
+            1821,
+            1929
+          ],
+          "centroid": [
+            2127.74,
+            1022.57
+          ],
+          "aspect_ratio": 0.944,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0012,
+          "notes": "Only boundary/anti-aliasing fragments visible (925 regions, largest 181 px): occluded in this CAD view; 4 disconnected solid regions"
+        },
+        {
+          "stencil": 2,
+          "name": "box",
+          "family": "box",
+          "kind": "panel",
+          "visibility": "VISIBLE",
+          "area_px": 2672169,
+          "clean_area_px": 2672169,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 2672169,
+          "bbox": [
+            1254,
+            193,
+            1821,
+            1928
+          ],
+          "centroid": [
+            2131.06,
+            1139.18
+          ],
+          "aspect_ratio": 0.9445,
+          "circularity": 0.8108,
+          "solidity": 0.999,
+          "extent": 0.7611,
+          "notes": ""
+        },
+        {
+          "stencil": 3,
+          "name": "slanted_plate",
+          "family": "slanted_plate",
+          "kind": "panel",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 358,
+          "clean_area_px": 0,
+          "n_regions": 262,
+          "n_solid_regions": 0,
+          "dominant_area_px": 12,
+          "bbox": [
+            1404,
+            918,
+            1379,
+            1139
+          ],
+          "centroid": [
+            1845.17,
+            1498.15
+          ],
+          "aspect_ratio": 1.2107,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (262 regions, largest 12 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 4,
+          "name": "small_washer_2",
+          "family": "small_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 700,
+          "clean_area_px": 0,
+          "n_regions": 404,
+          "n_solid_regions": 0,
+          "dominant_area_px": 23,
+          "bbox": [
+            1405,
+            878,
+            1531,
+            1180
+          ],
+          "centroid": [
+            1958.84,
+            1335.37
+          ],
+          "aspect_ratio": 1.2975,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0004,
+          "notes": "Only boundary/anti-aliasing fragments visible (404 regions, largest 23 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 5,
+          "name": "small_washer_1",
+          "family": "small_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 531,
+          "clean_area_px": 0,
+          "n_regions": 291,
+          "n_solid_regions": 0,
+          "dominant_area_px": 28,
+          "bbox": [
+            1517,
+            633,
+            1266,
+            1424
+          ],
+          "centroid": [
+            2270.07,
+            1603.72
+          ],
+          "aspect_ratio": 0.889,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0003,
+          "notes": "Only boundary/anti-aliasing fragments visible (291 regions, largest 28 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 6,
+          "name": "large_washer_5",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "VISIBLE",
+          "area_px": 14443,
+          "clean_area_px": 13905,
+          "n_regions": 334,
+          "n_solid_regions": 1,
+          "dominant_area_px": 13905,
+          "bbox": [
+            1517,
+            1897,
+            234,
+            159
+          ],
+          "centroid": [
+            1634.06,
+            1958.55
+          ],
+          "aspect_ratio": 1.4717,
+          "circularity": 0.2202,
+          "solidity": 0.4457,
+          "extent": 0.3737,
+          "notes": ""
+        },
+        {
+          "stencil": 7,
+          "name": "large_washer_4",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "VISIBLE",
+          "area_px": 25535,
+          "clean_area_px": 25289,
+          "n_regions": 166,
+          "n_solid_regions": 1,
+          "dominant_area_px": 25289,
+          "bbox": [
+            1405,
+            919,
+            284,
+            257
+          ],
+          "centroid": [
+            1549.96,
+            1019.49
+          ],
+          "aspect_ratio": 1.1051,
+          "circularity": 0.1242,
+          "solidity": 0.4305,
+          "extent": 0.3465,
+          "notes": ""
+        },
+        {
+          "stencil": 8,
+          "name": "large_washer_3",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "VISIBLE",
+          "area_px": 12775,
+          "clean_area_px": 12537,
+          "n_regions": 153,
+          "n_solid_regions": 1,
+          "dominant_area_px": 12537,
+          "bbox": [
+            2553,
+            1851,
+            229,
+            174
+          ],
+          "centroid": [
+            2657.69,
+            1909.21
+          ],
+          "aspect_ratio": 1.3161,
+          "circularity": 0.1854,
+          "solidity": 0.408,
+          "extent": 0.3146,
+          "notes": ""
+        },
+        {
+          "stencil": 9,
+          "name": "large_washer_2",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "VISIBLE",
+          "area_px": 17200,
+          "clean_area_px": 17071,
+          "n_regions": 71,
+          "n_solid_regions": 1,
+          "dominant_area_px": 17071,
+          "bbox": [
+            2040,
+            1433,
+            251,
+            209
+          ],
+          "centroid": [
+            2158.89,
+            1506.6
+          ],
+          "aspect_ratio": 1.201,
+          "circularity": 0.1683,
+          "solidity": 0.4088,
+          "extent": 0.3254,
+          "notes": ""
+        },
+        {
+          "stencil": 10,
+          "name": "large_washer_1",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "VISIBLE",
+          "area_px": 23418,
+          "clean_area_px": 23418,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 23418,
+          "bbox": [
+            2658,
+            879,
+            277,
+            255
+          ],
+          "centroid": [
+            2781.73,
+            978.74
+          ],
+          "aspect_ratio": 1.0863,
+          "circularity": 0.1329,
+          "solidity": 0.4195,
+          "extent": 0.3315,
+          "notes": ""
+        },
+        {
+          "stencil": 11,
+          "name": "M10_nuts_5",
+          "family": "m10_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 291,
+          "clean_area_px": 0,
+          "n_regions": 199,
+          "n_solid_regions": 0,
+          "dominant_area_px": 17,
+          "bbox": [
+            1450,
+            961,
+            1387,
+            1096
+          ],
+          "centroid": [
+            1866.65,
+            1561.08
+          ],
+          "aspect_ratio": 1.2655,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (199 regions, largest 17 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 12,
+          "name": "M10_nuts_4",
+          "family": "m10_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 211,
+          "clean_area_px": 0,
+          "n_regions": 157,
+          "n_solid_regions": 0,
+          "dominant_area_px": 10,
+          "bbox": [
+            2079,
+            633,
+            674,
+            1409
+          ],
+          "centroid": [
+            2395.43,
+            1382.28
+          ],
+          "aspect_ratio": 0.4784,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (157 regions, largest 10 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 13,
+          "name": "M10_nuts_3",
+          "family": "m10_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 199,
+          "clean_area_px": 0,
+          "n_regions": 130,
+          "n_solid_regions": 0,
+          "dominant_area_px": 27,
+          "bbox": [
+            1243,
+            890,
+            1674,
+            1098
+          ],
+          "centroid": [
+            2397.77,
+            1007.49
+          ],
+          "aspect_ratio": 1.5246,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0001,
+          "notes": "Only boundary/anti-aliasing fragments visible (130 regions, largest 27 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 14,
+          "name": "M10_nuts_2",
+          "family": "m10_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 72,
+          "clean_area_px": 0,
+          "n_regions": 52,
+          "n_solid_regions": 0,
+          "dominant_area_px": 4,
+          "bbox": [
+            1261,
+            888,
+            445,
+            1204
+          ],
+          "centroid": [
+            1505.83,
+            1746.39
+          ],
+          "aspect_ratio": 0.3696,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0001,
+          "notes": "Only boundary/anti-aliasing fragments visible (52 regions, largest 4 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 15,
+          "name": "M10_nuts_1",
+          "family": "m10_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 105,
+          "clean_area_px": 0,
+          "n_regions": 66,
+          "n_solid_regions": 0,
+          "dominant_area_px": 4,
+          "bbox": [
+            2589,
+            1883,
+            173,
+            143
+          ],
+          "centroid": [
+            2669.06,
+            1941.56
+          ],
+          "aspect_ratio": 1.2098,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0042,
+          "notes": "Only boundary/anti-aliasing fragments visible (66 regions, largest 4 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 16,
+          "name": "M8_nuts_3",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 6916,
+          "clean_area_px": 6480,
+          "n_regions": 225,
+          "n_solid_regions": 1,
+          "dominant_area_px": 6480,
+          "bbox": [
+            2576,
+            634,
+            72,
+            111
+          ],
+          "centroid": [
+            2614.79,
+            688.71
+          ],
+          "aspect_ratio": 0.6486,
+          "circularity": 0.6111,
+          "solidity": 0.8713,
+          "extent": 0.8108,
+          "notes": ""
+        },
+        {
+          "stencil": 17,
+          "name": "M8_nuts_6",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 267,
+          "clean_area_px": 0,
+          "n_regions": 156,
+          "n_solid_regions": 0,
+          "dominant_area_px": 7,
+          "bbox": [
+            2494,
+            659,
+            423,
+            1383
+          ],
+          "centroid": [
+            2712.4,
+            1048.86
+          ],
+          "aspect_ratio": 0.3059,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0005,
+          "notes": "Only boundary/anti-aliasing fragments visible (156 regions, largest 7 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 18,
+          "name": "M8_nuts_5",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 114,
+          "clean_area_px": 0,
+          "n_regions": 93,
+          "n_solid_regions": 0,
+          "dominant_area_px": 5,
+          "bbox": [
+            2143,
+            1104,
+            725,
+            914
+          ],
+          "centroid": [
+            2532.51,
+            1760.75
+          ],
+          "aspect_ratio": 0.7932,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (93 regions, largest 5 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 19,
+          "name": "M8_nuts_4",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 84,
+          "clean_area_px": 0,
+          "n_regions": 69,
+          "n_solid_regions": 0,
+          "dominant_area_px": 3,
+          "bbox": [
+            2080,
+            1470,
+            180,
+            158
+          ],
+          "centroid": [
+            2150.15,
+            1529.4
+          ],
+          "aspect_ratio": 1.1392,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.003,
+          "notes": "Only boundary/anti-aliasing fragments visible (69 regions, largest 3 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 20,
+          "name": "M8_nuts_1",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 394,
+          "clean_area_px": 0,
+          "n_regions": 256,
+          "n_solid_regions": 0,
+          "dominant_area_px": 24,
+          "bbox": [
+            1244,
+            659,
+            1672,
+            1432
+          ],
+          "centroid": [
+            2109.2,
+            1113.37
+          ],
+          "aspect_ratio": 1.1676,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (256 regions, largest 24 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 21,
+          "name": "M8_nuts_2",
+          "family": "m8_nuts",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 109,
+          "clean_area_px": 0,
+          "n_regions": 62,
+          "n_solid_regions": 0,
+          "dominant_area_px": 3,
+          "bbox": [
+            1261,
+            889,
+            451,
+            1164
+          ],
+          "centroid": [
+            1484.53,
+            1591.93
+          ],
+          "aspect_ratio": 0.3875,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0002,
+          "notes": "Only boundary/anti-aliasing fragments visible (62 regions, largest 3 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 22,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 20258,
+          "clean_area_px": 20258,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 20258,
+          "bbox": [
+            2589,
+            1883,
+            173,
+            159
+          ],
+          "centroid": [
+            2674.69,
+            1963.21
+          ],
+          "aspect_ratio": 1.0881,
+          "circularity": 0.8285,
+          "solidity": 0.9856,
+          "extent": 0.7365,
+          "notes": ""
+        },
+        {
+          "stencil": 23,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 24811,
+          "clean_area_px": 24811,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 24811,
+          "bbox": [
+            2080,
+            1471,
+            180,
+            182
+          ],
+          "centroid": [
+            2168.75,
+            1562.63
+          ],
+          "aspect_ratio": 0.989,
+          "circularity": 0.8325,
+          "solidity": 0.9873,
+          "extent": 0.7574,
+          "notes": ""
+        },
+        {
+          "stencil": 24,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 30763,
+          "clean_area_px": 30683,
+          "n_regions": 54,
+          "n_solid_regions": 1,
+          "dominant_area_px": 30683,
+          "bbox": [
+            2698,
+            931,
+            218,
+            193
+          ],
+          "centroid": [
+            2807.01,
+            1027.28
+          ],
+          "aspect_ratio": 1.1295,
+          "circularity": 0.8311,
+          "solidity": 0.9895,
+          "extent": 0.7293,
+          "notes": ""
+        },
+        {
+          "stencil": 25,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 31493,
+          "clean_area_px": 31493,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 31493,
+          "bbox": [
+            1450,
+            962,
+            191,
+            213
+          ],
+          "centroid": [
+            1544.75,
+            1069.28
+          ],
+          "aspect_ratio": 0.8967,
+          "circularity": 0.8323,
+          "solidity": 0.9885,
+          "extent": 0.7741,
+          "notes": ""
+        },
+        {
+          "stencil": 26,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 20102,
+          "clean_area_px": 20102,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 20102,
+          "bbox": [
+            1555,
+            1931,
+            157,
+            160
+          ],
+          "centroid": [
+            1633.18,
+            2011.61
+          ],
+          "aspect_ratio": 0.9812,
+          "circularity": 0.8291,
+          "solidity": 0.987,
+          "extent": 0.8002,
+          "notes": ""
+        },
+        {
+          "stencil": 27,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 3107,
+          "clean_area_px": 3107,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 3107,
+          "bbox": [
+            1244,
+            889,
+            36,
+            131
+          ],
+          "centroid": [
+            1258.65,
+            958.79
+          ],
+          "aspect_ratio": 0.2748,
+          "circularity": 0.3943,
+          "solidity": 0.9686,
+          "extent": 0.6588,
+          "notes": ""
+        },
+        {
+          "stencil": 28,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 18,
+          "clean_area_px": 0,
+          "n_regions": 10,
+          "n_solid_regions": 0,
+          "dominant_area_px": 4,
+          "bbox": [
+            2575,
+            659,
+            16,
+            63
+          ],
+          "centroid": [
+            2584.28,
+            684.11
+          ],
+          "aspect_ratio": 0.254,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0179,
+          "notes": "Only boundary/anti-aliasing fragments visible (10 regions, largest 4 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 29,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 30,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 31,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 32,
+          "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+          "family": "hex_nut_style_1_gradeab_iso_7",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 5565,
+          "clean_area_px": 5565,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 5565,
+          "bbox": [
+            2494,
+            660,
+            97,
+            64
+          ],
+          "centroid": [
+            2542.43,
+            691.2
+          ],
+          "aspect_ratio": 1.5156,
+          "circularity": 0.5117,
+          "solidity": 0.9469,
+          "extent": 0.8964,
+          "notes": ""
+        }
+      ],
+      "visibility_counts": {
+        "VISIBLE": 14,
+        "FRINGE_ONLY": 15,
+        "EMPTY": 3
+      },
+      "warnings": [],
+      "perspective": {
+        "same_resolution": true,
+        "silhouette_edge_support_identity": 0.787,
+        "chance_level": 0.6778,
+        "interpretation": "CAD and photo are not aligned; registration required"
+      },
+      "variants": {
+        "BG_00_TestImage.png": {
+          "comparable": true,
+          "changed_pixels": 27819,
+          "changed_fraction": 0.002281598403250189,
+          "regions": [
+            {
+              "x": 2752,
+              "y": 876,
+              "w": 197,
+              "h": 218,
+              "area": 22436
+            },
+            {
+              "x": 2648,
+              "y": 912,
+              "w": 71,
+              "h": 144,
+              "area": 1978
+            },
+            {
+              "x": 2712,
+              "y": 960,
+              "w": 27,
+              "h": 74,
+              "area": 920
+            },
+            {
+              "x": 2816,
+              "y": 1104,
+              "w": 56,
+              "h": 27,
+              "area": 630
+            },
+            {
+              "x": 2768,
+              "y": 1118,
+              "w": 40,
+              "h": 18,
+              "area": 656
+            }
+          ],
+          "changed_bbox": [
+            2648,
+            876,
+            301,
+            260
+          ]
+        },
+        "BG_00_TestImage2.png": {
+          "comparable": true,
+          "changed_pixels": 24575,
+          "changed_fraction": 0.0020155390474090873,
+          "regions": [
+            {
+              "x": 2673,
+              "y": 858,
+              "w": 275,
+              "h": 134,
+              "area": 6924
+            },
+            {
+              "x": 2766,
+              "y": 927,
+              "w": 150,
+              "h": 90,
+              "area": 3708
+            },
+            {
+              "x": 2712,
+              "y": 966,
+              "w": 56,
+              "h": 106,
+              "area": 2920
+            },
+            {
+              "x": 2633,
+              "y": 992,
+              "w": 39,
+              "h": 79,
+              "area": 1496
+            },
+            {
+              "x": 2820,
+              "y": 1010,
+              "w": 129,
+              "h": 140,
+              "area": 2717
+            },
+            {
+              "x": 2677,
+              "y": 1017,
+              "w": 56,
+              "h": 82,
+              "area": 1193
+            },
+            {
+              "x": 2852,
+              "y": 1026,
+              "w": 34,
+              "h": 81,
+              "area": 1226
+            },
+            {
+              "x": 2744,
+              "y": 1083,
+              "w": 72,
+              "h": 36,
+              "area": 1089
+            },
+            {
+              "x": 2680,
+              "y": 1102,
+              "w": 48,
+              "h": 34,
+              "area": 1007
+            }
+          ],
+          "changed_bbox": [
+            2633,
+            858,
+            316,
+            292
+          ]
+        },
+        "BG_00_TestImage3.png": {
+          "comparable": true,
+          "changed_pixels": 6508,
+          "changed_fraction": 0.0005337590283026791,
+          "regions": [
+            {
+              "x": 1521,
+              "y": 985,
+              "w": 115,
+              "h": 112,
+              "area": 3867
+            }
+          ],
+          "changed_bbox": [
+            1521,
+            985,
+            115,
+            112
+          ]
+        }
+      }
+    },
+    "TestCase2": {
+      "files": {
+        "cad": {
+          "file": "FG_00.png",
+          "width": 2902,
+          "height": 2176,
+          "channels": 4,
+          "dtype": "uint8",
+          "bytes": 2854266,
+          "alpha_unique": [
+            255
+          ],
+          "alpha_note": "fully opaque"
+        },
+        "mask": {
+          "file": "Mask_00_00.bmp",
+          "width": 2902,
+          "height": 2176,
+          "channels": 3,
+          "dtype": "uint8",
+          "bytes": 25259062
+        },
+        "json": "0000.json",
+        "real": [
+          {
+            "file": "BG_00.png",
+            "width": 2902,
+            "height": 2176,
+            "channels": 4,
+            "dtype": "uint8",
+            "bytes": 5790228,
+            "alpha_unique": [
+              255
+            ],
+            "alpha_note": "fully opaque"
+          }
+        ]
+      },
+      "json_schema": {
+        "root_key": "0000_00.bmp",
+        "root_key_matches_mask_filename": false,
+        "entries": 32,
+        "fields": [
+          "NodeId",
+          "Name",
+          "StencilValue"
+        ],
+        "node_ids": [
+          0
+        ]
+      },
+      "mask_encoding": {
+        "channels_with_data": [
+          "R"
+        ],
+        "mode": "single:R",
+        "unique_values": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          11,
+          14,
+          15,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "pixel_counts": {
+          "0": 4022494,
+          "2": 543870,
+          "4": 40,
+          "5": 37,
+          "7": 58,
+          "8": 1513,
+          "9": 1000,
+          "11": 24,
+          "14": 60,
+          "15": 4292,
+          "16": 1746,
+          "17": 787,
+          "19": 4752,
+          "21": 66,
+          "22": 122,
+          "23": 129,
+          "24": 2267,
+          "25": 30,
+          "28": 11937,
+          "29": 11617,
+          "30": 12172,
+          "31": 12333,
+          "32": 1683406
+        },
+        "stencils_in_mask_not_in_json": [],
+        "stencils_in_json_not_in_mask": [
+          1,
+          3,
+          6,
+          10,
+          12,
+          13,
+          18,
+          20,
+          26,
+          27
+        ]
+      },
+      "components": [
+        {
+          "stencil": 1,
+          "name": "Side cover 2",
+          "family": "side_cover",
+          "kind": "panel",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 2,
+          "name": "Side cover-1",
+          "family": "side_cover",
+          "kind": "panel",
+          "visibility": "VISIBLE",
+          "area_px": 543870,
+          "clean_area_px": 543870,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 543870,
+          "bbox": [
+            1038,
+            622,
+            877,
+            698
+          ],
+          "centroid": [
+            1470.61,
+            968.41
+          ],
+          "aspect_ratio": 1.2564,
+          "circularity": 0.7929,
+          "solidity": 0.9977,
+          "extent": 0.8885,
+          "notes": ""
+        },
+        {
+          "stencil": 3,
+          "name": "Large_washer-2",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 4,
+          "name": "Large_washer-3",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 40,
+          "clean_area_px": 0,
+          "n_regions": 19,
+          "n_solid_regions": 0,
+          "dominant_area_px": 10,
+          "bbox": [
+            547,
+            1337,
+            39,
+            132
+          ],
+          "centroid": [
+            558.12,
+            1426.28
+          ],
+          "aspect_ratio": 0.2955,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0078,
+          "notes": "Only boundary/anti-aliasing fragments visible (19 regions, largest 10 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 5,
+          "name": "Large_washer-4",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 37,
+          "clean_area_px": 0,
+          "n_regions": 24,
+          "n_solid_regions": 0,
+          "dominant_area_px": 5,
+          "bbox": [
+            504,
+            435,
+            38,
+            125
+          ],
+          "centroid": [
+            510.43,
+            505.95
+          ],
+          "aspect_ratio": 0.304,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0078,
+          "notes": "Only boundary/anti-aliasing fragments visible (24 regions, largest 5 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 6,
+          "name": "Large_washer-5",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 7,
+          "name": "Large_washer-1",
+          "family": "large_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 58,
+          "clean_area_px": 0,
+          "n_regions": 29,
+          "n_solid_regions": 0,
+          "dominant_area_px": 11,
+          "bbox": [
+            547,
+            1332,
+            27,
+            136
+          ],
+          "centroid": [
+            553.29,
+            1397.22
+          ],
+          "aspect_ratio": 0.1985,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0158,
+          "notes": "Only boundary/anti-aliasing fragments visible (29 regions, largest 11 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 8,
+          "name": "Small_Washer_2",
+          "family": "small_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 1513,
+          "clean_area_px": 30,
+          "n_regions": 263,
+          "n_solid_regions": 1,
+          "dominant_area_px": 30,
+          "bbox": [
+            534,
+            288,
+            1839,
+            1324
+          ],
+          "centroid": [
+            1422.57,
+            968.68
+          ],
+          "aspect_ratio": 1.389,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0006,
+          "notes": "Only boundary/anti-aliasing fragments visible (263 regions, largest 30 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 9,
+          "name": "Small_Washer_1",
+          "family": "small_washer",
+          "kind": "washer",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 1000,
+          "clean_area_px": 209,
+          "n_regions": 265,
+          "n_solid_regions": 8,
+          "dominant_area_px": 32,
+          "bbox": [
+            504,
+            413,
+            1411,
+            907
+          ],
+          "centroid": [
+            1436.92,
+            918.27
+          ],
+          "aspect_ratio": 1.5557,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0008,
+          "notes": "Only boundary/anti-aliasing fragments visible (265 regions, largest 32 px): occluded in this CAD view; 8 disconnected solid regions"
+        },
+        {
+          "stencil": 10,
+          "name": "Nuts_M10_5",
+          "family": "nuts_m10",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 11,
+          "name": "Nuts_M10_4",
+          "family": "nuts_m10",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 24,
+          "clean_area_px": 0,
+          "n_regions": 16,
+          "n_solid_regions": 0,
+          "dominant_area_px": 3,
+          "bbox": [
+            547,
+            1359,
+            28,
+            109
+          ],
+          "centroid": [
+            552.17,
+            1421.71
+          ],
+          "aspect_ratio": 0.2569,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0079,
+          "notes": "Only boundary/anti-aliasing fragments visible (16 regions, largest 3 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 12,
+          "name": "Nuts_M10_3",
+          "family": "nuts_m10",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 13,
+          "name": "Nuts_M10_2",
+          "family": "nuts_m10",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 14,
+          "name": "Nuts_M10_1",
+          "family": "nuts_m10",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 60,
+          "clean_area_px": 0,
+          "n_regions": 26,
+          "n_solid_regions": 0,
+          "dominant_area_px": 17,
+          "bbox": [
+            504,
+            413,
+            41,
+            147
+          ],
+          "centroid": [
+            513.65,
+            480.02
+          ],
+          "aspect_ratio": 0.2789,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.01,
+          "notes": "Only boundary/anti-aliasing fragments visible (26 regions, largest 17 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 15,
+          "name": "Bolts_M10_5",
+          "family": "bolts_m10",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 4292,
+          "clean_area_px": 4079,
+          "n_regions": 138,
+          "n_solid_regions": 1,
+          "dominant_area_px": 4079,
+          "bbox": [
+            548,
+            1332,
+            37,
+            136
+          ],
+          "centroid": [
+            566.61,
+            1403.26
+          ],
+          "aspect_ratio": 0.2721,
+          "circularity": 0.4826,
+          "solidity": 0.9763,
+          "extent": 0.8106,
+          "notes": ""
+        },
+        {
+          "stencil": 16,
+          "name": "Bolts_M10_4",
+          "family": "bolts_m10",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 1746,
+          "clean_area_px": 0,
+          "n_regions": 366,
+          "n_solid_regions": 0,
+          "dominant_area_px": 16,
+          "bbox": [
+            534,
+            288,
+            1838,
+            1324
+          ],
+          "centroid": [
+            1529.8,
+            890.73
+          ],
+          "aspect_ratio": 1.3882,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0007,
+          "notes": "Only boundary/anti-aliasing fragments visible (366 regions, largest 16 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 17,
+          "name": "Bolts_M10_3",
+          "family": "bolts_m10",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 787,
+          "clean_area_px": 50,
+          "n_regions": 98,
+          "n_solid_regions": 2,
+          "dominant_area_px": 25,
+          "bbox": [
+            539,
+            413,
+            1377,
+            908
+          ],
+          "centroid": [
+            1472.83,
+            952.02
+          ],
+          "aspect_ratio": 1.5165,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0006,
+          "notes": "Only boundary/anti-aliasing fragments visible (98 regions, largest 25 px): occluded in this CAD view; 2 disconnected solid regions"
+        },
+        {
+          "stencil": 18,
+          "name": "Bolts_M10_2",
+          "family": "bolts_m10",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 19,
+          "name": "Bolts_M10_1",
+          "family": "bolts_m10",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 4752,
+          "clean_area_px": 4715,
+          "n_regions": 7,
+          "n_solid_regions": 1,
+          "dominant_area_px": 4715,
+          "bbox": [
+            505,
+            413,
+            41,
+            147
+          ],
+          "centroid": [
+            525.27,
+            484.21
+          ],
+          "aspect_ratio": 0.2789,
+          "circularity": 0.477,
+          "solidity": 0.9738,
+          "extent": 0.7823,
+          "notes": ""
+        },
+        {
+          "stencil": 20,
+          "name": "Nuts_M8_6",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 21,
+          "name": "Nuts_M8_5",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 66,
+          "clean_area_px": 0,
+          "n_regions": 50,
+          "n_solid_regions": 0,
+          "dominant_area_px": 10,
+          "bbox": [
+            1080,
+            1167,
+            116,
+            134
+          ],
+          "centroid": [
+            1136.38,
+            1236.5
+          ],
+          "aspect_ratio": 0.8657,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0042,
+          "notes": "Only boundary/anti-aliasing fragments visible (50 regions, largest 10 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 22,
+          "name": "Nuts_M8_4",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 122,
+          "clean_area_px": 0,
+          "n_regions": 58,
+          "n_solid_regions": 0,
+          "dominant_area_px": 9,
+          "bbox": [
+            539,
+            414,
+            1333,
+            881
+          ],
+          "centroid": [
+            1390.55,
+            983.29
+          ],
+          "aspect_ratio": 1.5131,
+          "circularity": null,
+          "solidity": null,
+          "extent": 0.0001,
+          "notes": "Only boundary/anti-aliasing fragments visible (58 regions, largest 9 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 23,
+          "name": "Nuts_M8_3",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 129,
+          "clean_area_px": 40,
+          "n_regions": 56,
+          "n_solid_regions": 1,
+          "dominant_area_px": 40,
+          "bbox": [
+            580,
+            650,
+            613,
+            812
+          ],
+          "centroid": [
+            1018.74,
+            879.88
+          ],
+          "aspect_ratio": 0.7549,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0003,
+          "notes": "Only boundary/anti-aliasing fragments visible (56 regions, largest 40 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 24,
+          "name": "Nuts_M8_2",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 2267,
+          "clean_area_px": 203,
+          "n_regions": 366,
+          "n_solid_regions": 8,
+          "dominant_area_px": 26,
+          "bbox": [
+            535,
+            288,
+            1837,
+            1324
+          ],
+          "centroid": [
+            1459.28,
+            952.05
+          ],
+          "aspect_ratio": 1.3875,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.0009,
+          "notes": "Only boundary/anti-aliasing fragments visible (366 regions, largest 26 px): occluded in this CAD view; 8 disconnected solid regions"
+        },
+        {
+          "stencil": 25,
+          "name": "Nuts_M8_1",
+          "family": "nuts_m8",
+          "kind": "hex_fastener",
+          "visibility": "FRINGE_ONLY",
+          "area_px": 30,
+          "clean_area_px": 0,
+          "n_regions": 6,
+          "n_solid_regions": 0,
+          "dominant_area_px": 5,
+          "bbox": [
+            540,
+            429,
+            6,
+            119
+          ],
+          "centroid": [
+            542.5,
+            487.83
+          ],
+          "aspect_ratio": 0.0504,
+          "circularity": 0.0,
+          "solidity": null,
+          "extent": 0.042,
+          "notes": "Only boundary/anti-aliasing fragments visible (6 regions, largest 5 px): occluded in this CAD view"
+        },
+        {
+          "stencil": 26,
+          "name": "Bolts_M8_6",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 27,
+          "name": "Bolts_M8_5",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "EMPTY",
+          "area_px": 0,
+          "clean_area_px": 0,
+          "n_regions": 0,
+          "n_solid_regions": 0,
+          "dominant_area_px": 0,
+          "bbox": null,
+          "centroid": null,
+          "aspect_ratio": null,
+          "circularity": null,
+          "solidity": null,
+          "extent": null,
+          "notes": "No pixels in the mask for this StencilValue (unresolved CAD-data issue)"
+        },
+        {
+          "stencil": 28,
+          "name": "Bolts_M8_4",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 11937,
+          "clean_area_px": 11900,
+          "n_regions": 7,
+          "n_solid_regions": 1,
+          "dominant_area_px": 11900,
+          "bbox": [
+            1080,
+            1167,
+            116,
+            135
+          ],
+          "centroid": [
+            1137.74,
+            1234.07
+          ],
+          "aspect_ratio": 0.8593,
+          "circularity": 0.8367,
+          "solidity": 0.9899,
+          "extent": 0.7599,
+          "notes": ""
+        },
+        {
+          "stencil": 29,
+          "name": "Bolts_M8_3",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 11617,
+          "clean_area_px": 11580,
+          "n_regions": 7,
+          "n_solid_regions": 1,
+          "dominant_area_px": 11580,
+          "bbox": [
+            1753,
+            1164,
+            119,
+            131
+          ],
+          "centroid": [
+            1811.81,
+            1229.16
+          ],
+          "aspect_ratio": 0.9084,
+          "circularity": 0.835,
+          "solidity": 0.9875,
+          "extent": 0.7428,
+          "notes": ""
+        },
+        {
+          "stencil": 30,
+          "name": "Bolts_M8_2",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 12172,
+          "clean_area_px": 12172,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 12172,
+          "bbox": [
+            1073,
+            651,
+            120,
+            136
+          ],
+          "centroid": [
+            1132.14,
+            718.26
+          ],
+          "aspect_ratio": 0.8824,
+          "circularity": 0.8255,
+          "solidity": 0.9889,
+          "extent": 0.7458,
+          "notes": ""
+        },
+        {
+          "stencil": 31,
+          "name": "Bolts_M8_1",
+          "family": "bolts_m8",
+          "kind": "hex_fastener",
+          "visibility": "VISIBLE",
+          "area_px": 12333,
+          "clean_area_px": 12333,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 12333,
+          "bbox": [
+            1766,
+            658,
+            123,
+            134
+          ],
+          "centroid": [
+            1827.57,
+            724.77
+          ],
+          "aspect_ratio": 0.9179,
+          "circularity": 0.831,
+          "solidity": 0.9874,
+          "extent": 0.7483,
+          "notes": ""
+        },
+        {
+          "stencil": 32,
+          "name": "Box",
+          "family": "box",
+          "kind": "panel",
+          "visibility": "VISIBLE",
+          "area_px": 1683406,
+          "clean_area_px": 1683406,
+          "n_regions": 1,
+          "n_solid_regions": 1,
+          "dominant_area_px": 1683406,
+          "bbox": [
+            535,
+            288,
+            1837,
+            1324
+          ],
+          "centroid": [
+            1429.02,
+            934.58
+          ],
+          "aspect_ratio": 1.3875,
+          "circularity": 0.7505,
+          "solidity": 0.9987,
+          "extent": 0.6921,
+          "notes": ""
+        }
+      ],
+      "visibility_counts": {
+        "VISIBLE": 8,
+        "FRINGE_ONLY": 14,
+        "EMPTY": 10
+      },
+      "warnings": [
+        "JSON root key '0000_00.bmp' does not match mask filename 'Mask_00_00.bmp'; mask resolved from directory contents."
+      ],
+      "perspective": {
+        "same_resolution": true,
+        "silhouette_edge_support_identity": 0.8429,
+        "chance_level": 0.3325,
+        "interpretation": "CAD silhouette aligns with photo edges without any transform"
+      },
+      "variants": {}
+    }
+  }
+}
