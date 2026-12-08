@@ -1,244 +1,209 @@
-# InspectAI — Intelligent CAD-to-Real Assembly Inspection
+<div align="center">
 
-InspectAI compares an assembly's CAD rendering and component mask with a
-photograph of the physical assembly. For every component it reports
-**PRESENT / ABSENT / UNCERTAIN**, with a reason and a measured confidence. It also
-reports how far each part sits from its CAD position and how its size compares.
-Results are shown in a Streamlit dashboard and exported as CSV, JSON and annotated images.
+# InspectAI
 
-Everything is classical, explainable computer vision (OpenCV, NumPy, SciPy).
-No pretrained network is used, and no status is hard-coded.
+**CAD-to-real assembly inspection: is every part there, and is it where the drawing says it should be?**
+
+[![Live demo](https://img.shields.io/badge/live%20demo-dipsitarout.github.io-1f5fa8?style=for-the-badge)](https://dipsitarout.github.io/inspectai-live/)
+
+![Python](https://img.shields.io/badge/python-3.11-14273e)
+![OpenCV](https://img.shields.io/badge/OpenCV-classical%20CV-14273e)
+![Streamlit](https://img.shields.io/badge/dashboard-Streamlit-14273e)
+![Tests](https://img.shields.io/badge/tests-130%20passed%20%C2%B7%202%20failing%20on%20purpose-b26a00)
+
+</div>
+
+InspectAI compares a photograph of a physical assembly with its CAD rendering, stencil mask and component list. For every expected part it answers:
+
+- **PRESENT, MISSING or REVIEW**, with the reason and a confidence.
+- **How far** the part is from its CAD position, and **how much** its size differs.
+- **One grade** for the whole assembly, built so that a missing part can never hide behind a good average.
+
+Everything is explainable, classical computer vision (OpenCV, NumPy, SciPy). No pretrained network is used and no result is hard-coded.
+
+<p align="center"><a href="https://dipsitarout.github.io/inspectai-live/"><img src="docs/images/live_dashboard.png" alt="InspectAI live dashboard: settings on the left, quality grade and verdict on the right, photo with every part outlined" width="900"></a></p>
+
+<p align="center"><sub><b>Live dashboard:</b> pick a photo and move the thresholds; verdicts, outlines and the grade update instantly. <a href="https://dipsitarout.github.io/inspectai-live/">Try it</a>.</sub></p>
 
 ---
 
-## 1. Project overview
+## Contents
+
+[What it does](#what-it-does) · [Results](#results) · [Architecture](#architecture) · [How a part is judged](#how-a-part-is-judged) · [Screens](#screens) · [Quick start](#quick-start) · [Project layout](#project-layout) · [Limitations](#limitations) · [Documentation](#documentation)
+
+## What it does
 
 | | |
 |---|---|
-| Input | CAD render (`FG_*.png`), stencil mask (`Mask_*.bmp`), component JSON, one or more photos (`BG_*.png`) |
-| Output | Per-component status + reason + confidence, position and size deviation, family counts, overall PASS / FAIL / REVIEW, CSV / JSON / PNG reports |
-| Interface | Streamlit dashboard (6 pages), command line, Python API |
-| Results on the supplied data | See [§12](#12-evaluation-methodology) and `outputs/reports/evaluation.md` |
+| **Input** | CAD render (`FG_*.png`), stencil mask (`Mask_*.bmp`), component JSON, one or more photos (`BG_*.png`) |
+| **Problem statement 1** | Find every CAD component in the photo; report PRESENT / ABSENT / UNCERTAIN per part, highlighted in both images |
+| **Problem statement 2** | Measure position and size deviation against tolerances; design the production architecture ([`docs/architecture.md`](docs/architecture.md)) |
+| **Output** | Per-part verdicts with reasons, deviations, the Assembly Quality Index, CSV / JSON / annotated images, a printable quality certificate |
+| **Interfaces** | Streamlit workstation (8 pages), static live dashboard, command line, Python API |
+| **Traceability** | SQLite inspection history, manual approvals, hash-chained audit trail |
+| **Scale** | Batch mode: 10–100 photos in parallel, one summary with recurring-defect heatmap |
 
-## 2. Problem statement
+## Results
 
-**Problem Statement 1.** Use the CAD image, the photo, the mask and the JSON to extract the components, decide which are present or missing in the photo, highlight them in both images, and report results per component.
+All numbers come from the calibrated configuration. The calibration used only TestCase1 `BG_00.png` and synthetic edits of it. The four evaluation tracks are reported separately and never pooled.
 
-**Problem Statement 2.** Design an architecture that also determines position, dimension and geometric deviations and tolerance violations, and implement a practical 2D extension.
-- The 2D extension is implemented in `src/geometric_inspection.py`.
-- The production architecture is in [`docs/architecture.md`](docs/architecture.md), with its diagram in [`docs/architecture_diagram.mmd`](docs/architecture_diagram.mmd).
+### Real held-out photographs
 
-## 3. Features
+| Photos | Parts | Missing parts | Caught (reported missing or sent to review) | Missing passed as present | False alarms |
+|---|---:|---:|---:|---:|---:|
+| TestCase1 (3 edited photos) | 42 | 3 | **3 / 3** | 0 | 0 |
+| TestCase2 (independent photo) | 8 | 2 | **1 / 2** | 1 | 0 |
+| **All** | **50** | **5** | **4 / 5** | **1** | **0** |
 
-- **CAD extraction.** Stencil decoding with encoding detection. Visibility classes: visible, *occluded in this view*, and *no pixels* (CAD-data issue). Families and part kinds. Shape descriptors.
-- **Registration.** Chamfer edge alignment, SIFT/RANSAC and identity candidates, all scored identically. Piecewise per-panel refinement. Manual 4-point fallback. Statuses RELIABLE / DEGRADED / FAILED.
-- **Detection.** An oriented edge search for each component's outline, with a spin search for hex heads.
-- **Verification.** Non-compensatory geometric evidence plus comparison with identical parts in the same photo. ABSENT is never declared when registration is unreliable.
-- **Counting** by family: expected, detected, missing and uncertain.
-- **2D geometric inspection.** Position deviation in px and relative size deviation in %, with stated resolution and configurable tolerances.
-- **Fixed colour scheme:** green = present, red = absent, orange = uncertain, blue = CAD, yellow = warning.
-- **Dashboard.** Live threshold and tolerance tuning (no CV re-run needed), zoomable images, downloads.
-- **Reports.** CSV with a metadata header, JSON, annotated PNGs.
-- **Evaluation** against verified labels plus synthetic removals, including precision, recall and false-positive rate.
-- **Unit and integration tests.**
+> TestCase1's held-out photos are edited copies of the calibration exposure. TestCase2 is the only independently photographed assembly. The ground-truth labels were set by the developer and await confirmation by the dataset owner.
 
-## 4. Dataset structure
+### Synthetic defects and stress tests
 
-```
-AI_sample_CAD/                 (= TestCase1; sub-folders are further test cases)
-├── FG_00.png                  CAD rendering
-├── Mask_00_00.bmp             stencil mask (stencil value in the R channel)
-├── 0000.json                  {"Mask_00_00.bmp": [{"NodeId", "Name", "StencilValue"}, ...]}
-├── BG_00.png                  photograph (baseline)
-├── BG_00_TestImage.png        edited photograph variants
-├── BG_00_TestImage2.png
-├── BG_00_TestImage3.png
-└── TestCase2/
-    ├── FG_00.png, Mask_00_00.bmp, 0000.json, BG_00.png
-```
+Built only from the held-out photos. These are controlled tests of the decision logic, **not** photographs of real defective assemblies.
 
-File roles are inferred from the file names. The dataset is opened read-only and never modified.
-`python main.py --analyze-dataset` writes a full report to `outputs/reports/dataset_inspection.md`. It covers:
+<p align="center"><img src="docs/images/chart_synthetic_defects.png" alt="Stacked bars per planted defect type: all 46 missing parts caught; empty holes, wrong-size parts and defaced heads often passed as present" width="820"></p>
 
-- the mask encoding
-- the 3 TestCase1 components with no mask pixels
-- the TestCase2 JSON key that does not match the mask filename
-- which components are occluded in this view
-- how each edited photo differs from the baseline
+<p align="center"><img src="docs/images/chart_stress.png" alt="Stacked bars per image condition: near-perfect under noise, colour cast and camera moves; blur and dark lighting cause review and some false missing reports" width="820"></p>
 
-## 5. Architecture
+### Tests
 
-```
-src/
-  config.py              all tunable parameters (dataclasses)
-  data_loader.py         discovery, JSON validation, read-only cached image loading
-  mask_processor.py      stencil decoding, component extraction, visibility, families
-  image_preprocessing.py illumination normalisation, CLAHE, denoise, edges, distance transform
-  image_registration.py  chamfer / feature / identity / manual registration + scoring
-  component_analyzers.py oriented edge search and evidence cues
-  component_detector.py  per-component detection, outline exclusion, peer references
-  verification_engine.py PRESENT / ABSENT / UNCERTAIN decision
-  geometric_inspection.py position / size deviation and tolerances
-  pipeline.py            orchestration, results, counts, overall status
-  visualization.py       overlays and highlights
-  report_generator.py    CSV / JSON / PNG reports
-  dataset_analyzer.py    dataset investigation report
-  cad_processor.py       component crop export
-  evaluation.py          ground-truth scoring and synthetic removals
-dashboard/               Streamlit app (app.py, app_core.py, components/)
-tests/                   unit + integration tests
-docs/                    architecture, methodology, limitations, diagram
-evaluation/              ground_truth.json
-tools/                   capture_screenshots.py (developer tool)
-outputs/                 reports/, overlays/, crops/, screenshots/
+**134 tests: 130 passed, 2 failed, 2 expected failures.** The two failures are acceptance tests for *"an empty bolt hole must never be reported present"*. They are kept failing on purpose: the fix needs a new cue, not looser thresholds or edited tests (see [Limitations](#limitations)).
+
+## Architecture
+
+### Inspection pipeline
+
+```mermaid
+flowchart LR
+    subgraph CAD["CAD side (once per product)"]
+        A["CAD render<br/>+ stencil mask<br/>+ component JSON"] --> B["Component extraction<br/>outline · size · visibility"]
+    end
+    subgraph PHOTO["Per photograph"]
+        C["Photo"] --> D["Preprocessing<br/>illumination · CLAHE · edges"]
+        D --> E["Registration<br/>chamfer + features<br/>+ per-panel refinement"]
+        B --> E
+        E --> F["Detection<br/>oriented outline search<br/>position · size · spin"]
+        F --> G["Evidence<br/>edge support · completeness<br/>vs identical siblings"]
+        G --> H{"Verification<br/>weakest stage decides"}
+        H --> I["Geometry<br/>position & size deviation<br/>vs tolerances"]
+        I --> J["Assembly Quality Index<br/>gate first, score second"]
+    end
+    J --> K[("History · audit trail")]
+    J --> L["Reports · certificate<br/>dashboard · batch summary"]
 ```
 
-The pipeline runs in this order:
-1. Load the CAD side once per test case and cache it.
-2. Preprocess the photo.
-3. Register the CAD to the photo.
-4. Warp the photo into the CAD frame.
-5. Detect each component.
-6. Compare each part with its identical siblings.
-7. Verify.
-8. Run the geometric checks.
-9. Count, report and visualise.
+### From prototype to production line
 
-The production-scale design (14 layers, from camera acquisition to PLC integration) is described in [`docs/architecture.md`](docs/architecture.md).
+The production design has 14 layers, from camera acquisition to PLC integration; it is described in [`docs/architecture.md`](docs/architecture.md). Implemented parts are marked.
 
-## 6. Computer vision methodology
+```mermaid
+flowchart LR
+    PLM[("PLM / CAD vault")] --> L1["CAD ingestion ✅"] --> L2["Geometry & projection ✅ 2D"]
+    L14["PLC trigger ⏳"] --> L3["Camera acquisition ⏳"] --> L5["Preprocessing ✅"]
+    L4["Camera calibration ◐ path built, no data"] --> L5
+    L2 --> L6["Registration ✅"]
+    L5 --> L6 --> L7["Detection ✅"] --> L10["Quality decision ✅ + AQI"]
+    L7 --> L8["Measurement ✅ px · mm when calibrated"] --> L9["Tolerances ✅"] --> L10
+    L10 --> L11[("Inspection DB ✅ SQLite · audit trail")] --> L12["Dashboards ✅"]
+    L11 --> L13["MES / ERP ⏳"]
+    L10 --> L14
+```
 
-See [`docs/methodology.md`](docs/methodology.md) for formulas and parameters. In short:
+<sub>✅ implemented · ◐ partially · ⏳ proposed</sub>
 
-1. **Registration.** Domains differ (painted CAD vs photo), so local features mostly fail. The CAD label boundaries are instead aligned to the photo's edges by minimising chamfer distance: a multi-start similarity search, then Powell refinement, then a homography polish. Each candidate gets a chance-corrected edge-alignment score.
-2. **Detection.** Each component's outline is searched near its registered location. Only real edges with a *matching orientation* count. The search is computed exactly by FFT correlation per orientation bin and corrected for chance.
-3. **Evidence.** Outline support and angular completeness, plus both relative to identical parts in the same photo. A weakness in one cannot be compensated by the others.
+## How a part is judged
 
-## 7. Installation
+Each piece of evidence is mapped to a 0–1 stage score, and **the weakest stage sets the score**: one weak stage cannot be outvoted by strong ones.
+
+```mermaid
+flowchart TD
+    S["Part expected by the CAD"] --> V{"Visible in<br/>this view?"}
+    V -- no --> NI["NOT INSPECTABLE"]
+    V -- yes --> R{"Registration<br/>reliable?"}
+    R -- failed --> U1["REVIEW<br/>no absence verdict possible"]
+    R -- ok --> SC{"Score = weakest of<br/>edge · contour · vs peers"}
+    SC -- "≥ 0.60" --> P["PRESENT ✔"]
+    SC -- "< 0.60" --> WS{"Clear outline at<br/>another size?"}
+    WS -- yes --> U2["REVIEW<br/>wrong-size candidate"]
+    WS -- no --> AB{"Every cue weak (≤ 0.35)<br/>and registration RELIABLE?"}
+    AB -- yes --> M["MISSING ✖"]
+    AB -- no --> U3["REVIEW<br/>below peers · occluded · ambiguous"]
+```
+
+**The assembly grade gates first and scores second.** Any missing part means REJECT (score capped at 40); any part in review means REVIEW (capped at 75); geometric warnings mean ACCEPT WITH DEVIATIONS (capped at 90). The score itself is `100 × presence × certainty × position × size × registration reliability`.
+
+## Screens
+
+| Inspection workstation (Streamlit) | Batch inspection |
+|---|---|
+| <img src="docs/images/workstation_overview.png" alt="Workstation overview page with quality index, findings and photo" width="440"> | <img src="docs/images/batch_inspection.png" alt="Batch inspection: grades, missing and review IDs, throughput for several photos" width="440"> |
+| **Overview:** quality index, findings by severity, record to history, quality certificate | **Batch:** many photos in parallel, per-photo grade, recurring-defect heatmap on the CAD |
+
+| History, approvals and audit trail |
+|---|
+| <img src="docs/images/history_approvals.png" alt="History page: recorded inspections, approval states, audit trail and per-component results" width="880"> |
+
+## Quick start
 
 Requirements: Windows 10/11 and **Python 3.11** (64-bit). No GPU is needed.
 
 ```bat
-cd C:\path\to\InspectAI
-py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install --upgrade pip
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+run.bat                 :: first run creates .venv and installs requirements; workstation at http://localhost:8501
+run.bat site            :: static live dashboard at http://localhost:8600
+run.bat cli             :: inspect every photo of every test case
+run.bat test            :: all tests (about 20 minutes), JUnit report in outputs/reports
 ```
 
-## 8. Windows setup
-
-`run.bat` does everything on first use. It creates `.venv`, installs the requirements, then starts the dashboard:
+More commands:
 
 ```bat
-run.bat                 :: dashboard at http://localhost:8501
-run.bat cli             :: inspect every photo of every test case (main.py)
-run.bat cli --evaluate  :: evaluation against ground truth
-run.bat test            :: all tests
+python main.py --case TestCase2                         :: one test case
+python main.py --batch photos\ --case TestCase1         :: batch inspection with summary and heatmap
+python main.py --evaluate                               :: calibration + real held-out tracks
+python main.py --evaluate-suite                         :: synthetic-defect + stress tracks
+python main.py --history-pending                        :: inspections awaiting manual approval
+python main.py --decide INS-... --decision APPROVED --actor "QA lead" --comment "..."
+python main.py --verify-audit                           :: recompute every audit hash chain
+python tools/build_live_site.py                         :: rebuild the live dashboard (site/index.html)
 ```
 
-The dashboard theme is set in `.streamlit/config.toml`. To use a different dataset, put it in `AI_sample_CAD\` using the layout above, or pass `--dataset`.
+One photo takes about 20–50 s on a laptop CPU at the default 50 % working resolution.
 
-## 9. How to run
+## Project layout
 
-```bat
-:: Dashboard
-.venv\Scripts\python.exe -m streamlit run dashboard\app.py
-
-:: Command line
-.venv\Scripts\python.exe main.py                                          :: all cases, all photos
-.venv\Scripts\python.exe main.py --case TestCase1 --image BG_00_TestImage.png
-.venv\Scripts\python.exe main.py --case TestCase2 --work-scale 0.75       :: higher resolution
-.venv\Scripts\python.exe main.py --analyze-dataset                         :: dataset report
-.venv\Scripts\python.exe main.py --export-crops                            :: CAD component crops
-.venv\Scripts\python.exe main.py --evaluate                                :: metrics
-
-:: Tests
-.venv\Scripts\python.exe -m pytest -m "not integration"   :: unit tests (~35 s)
-.venv\Scripts\python.exe -m pytest -m integration         :: on the supplied dataset (~3 min)
+```
+src/                 the engine
+  image_registration.py   component_detector.py   component_analyzers.py
+  verification_engine.py  geometric_inspection.py quality_index.py
+  metrology.py  history.py  batch.py  certificate.py  calibration.py  evaluation*.py
+dashboard/           Streamlit workstation (8 pages)
+site/                static live dashboard: template, JS port of the decision layer, built index.html
+tests/               unit + integration tests
+docs/                methodology, architecture, limitations, history; images for this README
+tools/               site builder, parity check, screenshots, README charts
+evaluation/          ground_truth.json
+AI_sample_CAD/       the supplied dataset (read-only)
+outputs/             reports, overlays, crops, screenshots, calibration
 ```
 
-Outputs:
-- `outputs/reports/<case>_<image>_components.csv`, `_report.json`, `_summary.txt`
-- `outputs/overlays/<case>_<image>_*.jpg` (annotated CAD/photo, missing, deviation, registration, side by side)
-- `outputs/reports/evaluation.{md,json}`
-- `outputs/crops/`
+## Limitations
 
-A photo takes about 15–27 s at the default work scale of 0.5 and peaks at about 1.3 GB of RAM.
+The most important ones are stated plainly; the full list with numbers is in [`docs/limitations.md`](docs/limitations.md).
 
-## 10. Dashboard walkthrough
+- **Empty holes close to head size can pass as present.** In TestCase2, empty bolt hole #30 is passed as PRESENT. Three outline-based checks for this were built and tested, but none separated holes from real heads on the calibration photo, so calibration switched them off. A fix needs a new cue, such as interior texture, or more real photos of empty holes.
+- **Defaced heads and wrong-size parts are mostly passed** in the synthetic tests.
+- **Blur and dark lighting** cause most of the false "missing" reports.
+- **No millimetres on this dataset.** The metrology path exists, with uncertainty and ISO 14253-1 decisions, but the photos contain no measured reference.
+- **Single 2D view:** about half of the CAD components are hidden and cannot be judged.
+- **Small labelled set:** one calibration photo, four real held-out photos and one independent assembly.
 
-The sidebar holds:
-- page navigation
-- test case and photograph
-- processing resolution
-- verification thresholds
-- position and size tolerances
-- manual 4-point alignment
+## Documentation
 
-Threshold and tolerance changes re-verify instantly; the CV is not re-run.
-
-| Page | Contents |
+| Document | Contents |
 |---|---|
-| **Overview** | KPI cards (present / absent / uncertain / not inspectable / completion), overall verdict, registration status, status donut, family counts, timings |
-| **Visual Inspection** | CAD vs photo side by side with coloured outlines, missing-component view, registration overlay, zoomable images |
-| **Component Analysis** | Sortable per-component table; select a part to see its badge, reason, score, normalised evidence, raw cues and highlights in both images |
-| **Geometric Inspection** | CAD vs detected positions (deviation vectors), position and size deviation bars against tolerances, deviation overlay |
-| **Reports** | CSV / JSON / PNG downloads, summary text, configuration used |
-| **About / Architecture** | Method summary, PS2 architecture and diagram, limitations |
-
-Screenshots of both test cases are in `outputs/screenshots/`.
-
-## 11. Detection methodology
-
-| Situation | Result |
-|---|---|
-| Component has no mask pixels | UNCERTAIN — *CAD-data issue* |
-| Only anti-aliasing fragments in mask | UNCERTAIN — *not visible in this view* (excluded from completion %) |
-| Registration FAILED / part outside photo | UNCERTAIN — no absence verdict possible |
-| Evidence score S ≥ 0.60 | PRESENT, confidence = S × registration reliability |
-| S ≤ 0.35 and registration RELIABLE | ABSENT, confidence = (1 − S) × reliability |
-| otherwise | UNCERTAIN — sent to review |
-
-`S = min(G_abs, G_rel)`, where:
-- `G_abs` is the geometric mean of normalised outline edge support and angular completeness.
-- `G_rel` is the same quantity relative to the median of identical parts in the same photo.
-
-Panels are verified in place. Hardware is matched by its outer silhouette. Outline stretches on the assembly's outer edge are ignored, because that edge is there whether or not the part is.
-
-## 12. Evaluation methodology
-
-`python main.py --evaluate` scores two labelled sets, with ABSENT as the positive class:
-
-1. **The 5 supplied photographs.** Labels are in `evaluation/ground_truth.json`, established by inspection. The method is recorded in the file, and the labels must be confirmed by the dataset owner.
-2. **Synthetic removals.** Every washer and bolt stack verified present on a baseline photo is erased in turn and filled seamlessly. Ground truth is known by construction.
-
-Results of the latest run, copied from `outputs/reports/evaluation.md`:
-
-| Set | Parts | Missing | Detected ABSENT | Flagged (ABSENT or UNCERTAIN) | False alarms | Present → PRESENT |
-|---|---|---|---|---|---|---|
-| Supplied photographs | 64 | 5 | 3 (recall 0.60) | 5 (1.00) | 0 | 59 / 59 |
-| Synthetic removals | 110 | 14 | 14 (1.00) | 14 (1.00) | 0 | 94 / 96 |
-
-The two missing parts that are UNCERTAIN, not ABSENT, are:
-- the scribbled bolt head in `BG_00_TestImage3.png`
-- one empty bolt hole in TestCase2
-
-Both are sent for review rather than passed. **The thresholds were chosen on this same small set (there is no held-out data), so these numbers describe this dataset only. They are not a general accuracy claim.**
-
-## 13. Limitations
-
-See [`docs/limitations.md`](docs/limitations.md). The main ones:
-- Single 2D view, so many components are hidden.
-- No calibration, so no millimetres.
-- Real TestCase2 bolt heads are larger than CAD.
-- Appearance is not used in the decision.
-- The ground truth and thresholds come from a small set.
-
-## 14. Future enhancements
-
-- **Camera calibration** for mm measurements, and per-feature GD&T tolerances from CAD PMI.
-- **Multi-view inspection**, so every component is visible to some camera.
-- **A learned per-family detector** trained on synthetic CAD renders, alongside the geometric evidence.
-- **Pose estimation** (PnP / render-and-compare) instead of homographies.
-- **An operator review queue** whose decisions become training labels.
-- **A FastAPI service, a database, and MES/PLC integration**, as described in `docs/architecture.md`.
+| [`docs/methodology.md`](docs/methodology.md) | Every stage with formulas, calibration rule, evaluation tracks, AQI, metrology |
+| [`docs/architecture.md`](docs/architecture.md) | Production architecture (14 layers), scaling, deployment, failure handling |
+| [`docs/limitations.md`](docs/limitations.md) | What does not work, with the measured numbers |
+| [`docs/history.md`](docs/history.md) | Inspection history, approvals, audit trail, PostgreSQL migration path |
+| [`DEVELOPMENT_STATUS.md`](DEVELOPMENT_STATUS.md) | Current state, test results, open items |
+| [`outputs/reports/evaluation.md`](outputs/reports/evaluation.md) · [`evaluation_suite.md`](outputs/reports/evaluation_suite.md) | Full evaluation reports |

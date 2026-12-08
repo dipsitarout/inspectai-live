@@ -60,7 +60,6 @@ These groups are not comparable with the previous `held_out_*` groups: synthetic
 - **Dashboard browser check:** `tools/capture_screenshots.py --batch` covered 14 page views (2 test cases × 7 pages) plus the 4 tabs of a real 4-photo batch run. It found 0 exceptions, 0 error alerts, 0 console errors and 0 broken images (`outputs/screenshots/page_checks.json`). The first capture found two bugs, both fixed before this run:
   - the SQLite connection was shared across Streamlit threads; it is now one connection per script thread;
   - the batch drill-down used wrong row keys.
-- `README.md` was not touched.
 
 ## Live dashboard (static site)
 
@@ -70,12 +69,14 @@ These groups are not comparable with the previous `held_out_*` groups: synthetic
 - **Hosting:**
   - Locally with `run.bat site` at http://localhost:8600; this uses Python's built-in HTTP server, bound to 127.0.0.1 only.
   - A copy was also published as a private claude.ai artifact.
-  - The same file can be served by GitHub Pages; it has not been pushed anywhere.
+  - Public on GitHub Pages at https://dipsitarout.github.io/inspectai-live/, served from the `gh-pages` branch, which holds only `index.html` and `.nojekyll`.
+  - The full project is on the `main` branch of https://github.com/dipsitarout/inspectai-live.
+  - To update the page: rebuild `site/index.html`, then replace `index.html` on `gh-pages`.
 - **Limit:** new photos cannot be inspected on the static page; that needs the Python engine (`run.bat`).
 
 ## Open items
 
-1. **`README.md` is stale.** Its evaluation section quotes old numbers. It is left untouched until rewriting is authorised.
+1. **`README.md`** was rewritten on 2026-12-08, as authorised: current results, charts (`tools/readme_charts.py`), architecture diagrams and screenshots.
 2. **Empty openings close to head size and defaced heads** are not reliably detected. This needs better imaging of the heads or a learned detector (`docs/limitations.md`).
 3. **Blur robustness:** blurred photos produce false ABSENT reports. A sharpness gate that sends blurred photos to REVIEW before verification would be a natural next step. It would need its threshold calibrated on calibration data, not on the stress track.
 4. **The metrology path has never seen real reference data.**
