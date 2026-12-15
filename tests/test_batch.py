@@ -35,3 +35,52 @@ def test_aggregate_counts_errors_separately():
     a = b.aggregate()
     assert a["errors"] == 2 and a["grades"] == {"ERROR": 2} and a["throughput_photos_per_min"] == 12.0
     assert b.component_frequency() == []
+
+
+def test_in_process_batch_uses_the_requested_work_scale_every_time(tmp_path, monkeypatch):
+    """Regression: a second in-process batch at another resolution must not reuse the first engine."""
+    import src.batch as batch
+    import src.pipeline as pipeline
+
+    scales = []
+
+    class FakePipe:
+        def __init__(self, cfg):
+            scales.append(cfg.preprocess.work_scale)
+
+        def run(self, *a, **k):
+            raise RuntimeError("stop after engine construction")
+
+    monkeypatch.setattr(pipeline, "InspectionPipeline", FakePipe)
+    img = tmp_path / "x.png"
+    img.write_bytes(b"x")
+    for ws in (0.35, 0.5):
+        b = run_batch(Path("AI_sample_CAD"), "TestCase1", [img], workers=1, work_scale=ws)
+        assert b.items[0].error  # the failure is reported, not hidden
+    assert scales == [0.35, 0.5]
+    assert batch._W == {}  # engine released after the batch
+
+
+def test_batch_can_reuse_an_existing_engine(tmp_path):
+    """Hosted mode passes the app's engine; it must be used in-process and released afterwards."""
+    import src.batch as batch
+
+    class Cfg:
+        class preprocess:
+            work_scale = 0.35
+
+    class Pipe:
+        cfg = Cfg()
+        calls = 0
+
+        def run(self, *a, **k):
+            Pipe.calls += 1
+            raise RuntimeError("engine reached")
+
+    good = tmp_path / "ok.png"
+    import cv2
+    import numpy as np
+    cv2.imwrite(str(good), np.zeros((8, 8, 3), np.uint8))
+    b = run_batch(Path("AI_sample_CAD"), "TestCase1", [good, good], workers=4, pipeline=Pipe())
+    assert b.workers == 1 and Pipe.calls == 2 and all("engine reached" in it.error for it in b.items)
+    assert batch._W == {}

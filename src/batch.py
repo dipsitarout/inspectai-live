@@ -156,9 +156,12 @@ def collect_images(paths: list[str | Path]) -> list[Path]:
 
 
 def run_batch(dataset_root: Path, test_case: str, images: list[Path], workers: int | None = None,
-              work_scale: float | None = None, progress=None) -> Batch:
+              work_scale: float | None = None, progress=None, pipeline=None) -> Batch:
     """Inspect every image against ``test_case``'s CAD. ``progress(done, total, item)`` is
-    called after each photo."""
+    called after each photo. ``pipeline``: an existing engine to reuse (forces in-process mode;
+    its own work_scale is used), so a memory-limited host does not hold two engines."""
+    if pipeline is not None:
+        workers, work_scale = 1, pipeline.cfg.preprocess.work_scale
     workers = max(1, min(workers or max(1, (os.cpu_count() or 2) // 3), len(images)))
     b = Batch(f"BATCH-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4].upper()}", test_case,
               started_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"), workers=workers)
@@ -166,12 +169,22 @@ def run_batch(dataset_root: Path, test_case: str, images: list[Path], workers: i
     order = {str(p): i for i, p in enumerate(images)}
     items: list[BatchItem | None] = [None] * len(images)
     if workers == 1:
+        # In-process: build a fresh engine for this batch and drop it afterwards, so a later batch
+        # at another work_scale never reuses a stale engine and the memory is returned.
+        _W.clear()
         _init(str(dataset_root), work_scale)
-        for k, p in enumerate(images):
-            path, res, err, s = _inspect(test_case, str(p))
-            items[k] = BatchItem(path, Path(path).name, res, err, s)
-            if progress:
-                progress(k + 1, len(images), items[k])
+        if pipeline is not None:
+            from .data_loader import discover_dataset
+
+            _W["pipe"], _W["cases"] = pipeline, discover_dataset(Path(dataset_root))
+        try:
+            for k, p in enumerate(images):
+                path, res, err, s = _inspect(test_case, str(p))
+                items[k] = BatchItem(path, Path(path).name, res, err, s)
+                if progress:
+                    progress(k + 1, len(images), items[k])
+        finally:
+            _W.clear()
     else:
         with ProcessPoolExecutor(workers, initializer=_init, initargs=(str(dataset_root), work_scale)) as ex:
             futs = [ex.submit(_inspect, test_case, str(p)) for p in images]

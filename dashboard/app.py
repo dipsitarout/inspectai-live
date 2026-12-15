@@ -9,8 +9,11 @@ saved evaluation and test reports. It computes no verdicts of its own.
 
 from __future__ import annotations
 
+import ctypes
 import datetime as _dt
+import gc
 import json
+import os
 import re
 import sys
 import threading
@@ -51,6 +54,29 @@ st.logo(str(ASSETS / "logo.svg"), size="large", icon_image=str(ASSETS / "icon.sv
 
 
 # ----------------------------------------------------------------------------- cached engine
+# Hosted mode (Streamlit Community Cloud mounts the repo at /mount/src; ~2.7 GB RAM shared by all
+# visitors). One inspection needs ~0.6 GB at its peak, so the hosted app runs one inspection at a
+# time, keeps fewer cached results and runs batches in a single process. Local behaviour is unchanged.
+HOSTED = Path("/mount/src").exists() or os.environ.get("INSPECTAI_HOSTED") == "1"
+RESULT_CACHE = 4 if HOSTED else 24
+
+
+@st.cache_resource(show_spinner=False)
+def engine_lock() -> threading.Lock:
+    """Process-wide lock: on the hosted app only one engine run may hold memory at a time."""
+    return threading.Lock()
+
+
+def _release_memory():
+    """Return freed heap pages to the OS after an engine run (glibc only; no-op elsewhere)."""
+    gc.collect()
+    if sys.platform.startswith("linux"):
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass  # not glibc: nothing to trim, memory is still correct
+
+
 @st.cache_resource(show_spinner=False)
 def get_pipeline(work_scale: float) -> InspectionPipeline:
     cfg = InspectAIConfig()
@@ -58,13 +84,21 @@ def get_pipeline(work_scale: float) -> InspectionPipeline:
     return InspectionPipeline(cfg)
 
 
-@st.cache_resource(show_spinner=False, max_entries=24)
+@st.cache_resource(show_spinner=False, max_entries=RESULT_CACHE)
 def run_inspection(dataset: str, case: str, image: str, work_scale: float, manual_key: str):
     pipe = get_pipeline(work_scale)
     tc = discover_dataset(Path(dataset))[case]
     rp = next(p for p in tc.real_paths if p.name == image)
     manual_H = np.array(json.loads(manual_key)) if manual_key else None
-    return pipe.run(tc, rp, manual_H_original=manual_H)
+    lock = engine_lock() if HOSTED else None
+    if lock:
+        lock.acquire()
+    try:
+        return pipe.run(tc, rp, manual_H_original=manual_H)
+    finally:
+        if lock:
+            lock.release()
+            _release_memory()
 
 
 @st.cache_data(show_spinner=False, max_entries=48)
@@ -949,7 +983,7 @@ def page_history():
                           max_height=420))
 
 # ============================================================================= BATCH
-BATCH_UI_MAX = 20
+BATCH_UI_MAX = 6 if HOSTED else 20
 
 
 def _save_uploads(files) -> list[Path]:
@@ -980,8 +1014,13 @@ def page_batch():
                                accept_multiple_files=True, key="batch_upl")
         use_ds = c2.checkbox(f"Include the {len(tc.real_paths)} dataset photo(s) of {case}", value=not ups,
                              key="batch_ds")
-        workers = c2.select_slider("Parallel worker processes", options=[1, 2, 3, 4], value=2, key="batch_w",
-                                   help="Each worker holds its own engine; more workers = more memory.")
+        if HOSTED:
+            workers = 1
+            c2.caption("Hosted demo: photos are inspected one after another in a single process (memory limit "
+                       "of the free hosting). Run locally for parallel workers and up to 100 photos.")
+        else:
+            workers = c2.select_slider("Parallel worker processes", options=[1, 2, 3, 4], value=2, key="batch_w",
+                                       help="Each worker holds its own engine; more workers = more memory.")
         n = len(ups or []) + (len(tc.real_paths) if use_ds else 0)
         too_many = len(ups or []) > BATCH_UI_MAX
         if too_many:
@@ -1005,12 +1044,21 @@ def page_batch():
             bar.progress(k / total, text=f"Inspected {k} of {total}")
             log_box.code("\n".join(lines[-8:]), language=None)
 
+        lock = engine_lock() if HOSTED else None
+        if lock:
+            bar.progress(0.0, text="Waiting for the engine (another inspection may be running)…")
+            lock.acquire()
         try:
-            b = run_batch(Path(dataset), case, imgs, workers=workers, work_scale=work_scale, progress=_progress)
+            b = run_batch(Path(dataset), case, imgs, workers=workers, work_scale=work_scale, progress=_progress,
+                          pipeline=get_pipeline(work_scale) if HOSTED else None)
         except Exception as exc:
             st.error(f"Batch failed: {type(exc).__name__}: {exc}")
             st.exception(exc)
             return
+        finally:
+            if lock:
+                lock.release()
+                _release_memory()
         bar.empty()
         log_box.empty()
         st.session_state["batch"] = b
@@ -1255,7 +1303,8 @@ with st.sidebar:
 
     dv, dt = VerificationConfig(), ToleranceConfig()
     with st.expander("Processing & decision settings", icon=":material/tune:"):
-        work_scale = st.select_slider("Processing resolution", options=[0.35, 0.5, 0.75], value=0.5,
+        work_scale = st.select_slider("Processing resolution", options=[0.35, 0.5] if HOSTED else [0.35, 0.5, 0.75],
+                                      value=0.5,
                                       format_func=lambda s: f"{int(s * 100)} % of original", key="work_scale",
                                       help="Higher = finer but slower. Originals are never modified.")
         present_thr = st.slider("PRESENT if evidence ≥", 0.30, 0.95, dv.present_threshold, 0.01, key="thr_p")

@@ -71,6 +71,14 @@ These groups are not comparable with the previous `held_out_*` groups: synthetic
   - A copy was also published as a private claude.ai artifact.
   - Public on GitHub Pages at https://dipsitarout.github.io/inspectai-live/, served from the `gh-pages` branch, which holds only `index.html` and `.nojekyll`.
   - The Streamlit workstation is deployed on Streamlit Community Cloud at https://inspectai-dipsitarout.streamlit.app/ (from `main`, `dashboard/app.py`); checked 2026-12-08: TestCase1/BG_00 inspected in 17.7 s. Its history database is ephemeral.
+  - 2026-12-15: the hosted app showed Streamlit's "Error running app" page; the platform logs are visible only to the app owner, so the cause is not confirmed. Measured locally, one session peaks at about 1.8 GB against roughly 2.7 GB on the free tier, so running out of memory is the likely cause. The app now has a **hosted mode** (auto-detected on Streamlit Cloud, or `INSPECTAI_HOSTED=1`):
+    - one engine run at a time (a process-wide lock), with heap trimming after each run;
+    - 4 cached results instead of 24;
+    - resolution limited to 35 % or 50 %;
+    - batch runs in the app's own engine (1 process, at most 6 uploads).
+
+    Local test of hosted mode: two simultaneous visitors, a 4-photo batch and all 8 pages gave a 2.1 GB peak (Windows working set) and 0 page errors.
+  - Same change: an in-process batch used to keep its engine and reuse it at a stale `work_scale`. It is now rebuilt per batch and released; covered by a regression test in `tests/test_batch.py`.
   - The full project is on the `main` branch of https://github.com/dipsitarout/inspectai-live.
   - To update the page: rebuild `site/index.html`, then replace `index.html` on `gh-pages`.
 - **Limit:** new photos cannot be inspected on the static page; that needs the Python engine (`run.bat`).
